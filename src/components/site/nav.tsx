@@ -89,6 +89,13 @@ export function Nav() {
             })}
           </nav>
           <div className="flex items-center gap-2">
+            <Link
+              to="/contact"
+              onClick={() => setOpen(false)}
+              className="rounded-full bg-foreground px-3 py-2 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-background sm:hidden"
+            >
+              Start
+            </Link>
             <MagneticLink to="/contact" className="hidden sm:inline-flex" onNavigate={() => setOpen(false)}>
               Start a project
             </MagneticLink>

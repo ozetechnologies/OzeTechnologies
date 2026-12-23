@@ -31,7 +31,7 @@ function CodeVisual() {
       {lines.map(([cls, text], i) => (
         <div key={i} className="flex gap-4">
           <span className="w-4 text-right text-muted-foreground/50">{i + 1}</span>
-          <span className={cn("whitespace-pre", cls)}>{text}</span>
+          <span className={cn("min-w-0 break-words whitespace-pre-wrap", cls)}>{text}</span>
         </div>
       ))}
       <span className="ml-8 inline-block h-3.5 w-1.5 bg-primary-glow [animation:caret_1s_steps(1)_infinite]" />
@@ -143,18 +143,18 @@ const SMALL_VISUAL = { web: <WebVisual />, mobile: <MobileVisual />, saas: <Saas
 export function Services() {
   const [custom, ai, ...rest] = FEATURED_SERVICES;
   return (
-    <section id="services" className="relative border-t border-border bg-background py-24 md:py-40">
+    <section id="services" className="relative border-t border-border bg-background py-16 md:py-40">
       <div className="mx-auto max-w-[1600px] px-5 md:px-10">
         <div>
           <Eyebrow>Services</Eyebrow>
-          <Headline lines={["Engineering,", "end to end."]} className="text-metal mt-8 text-[clamp(1.9rem,7vw,7.5rem)]" />
-          <p data-reveal className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground">
+          <Headline lines={["Engineering,", "end to end."]} className="text-metal mt-6 text-[clamp(1.85rem,8.4vw,2.35rem)] sm:mt-8 sm:text-[clamp(1.9rem,7vw,7.5rem)]" />
+          <p data-reveal className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:mt-8">
             One team for custom software, websites, mobile apps, AI chatbots, and automation — from
             the first conversation to the system your staff use every day.
           </p>
         </div>
 
-        <div data-stagger className="mt-14 grid gap-4 md:mt-20 lg:grid-cols-6">
+        <div data-stagger className="mt-10 grid gap-4 md:mt-20 lg:grid-cols-6">
           <Tilt className="group rounded-3xl panel p-6 md:p-10 lg:col-span-4">
             <div className="grid h-full gap-8 md:grid-cols-2 md:items-center">
               <div className="flex h-full flex-col">
@@ -197,9 +197,9 @@ export function Services() {
           ))}
         </div>
 
-        <div data-stagger className="mt-14 grid gap-4 md:mt-20 md:grid-cols-2 xl:grid-cols-3">
+        <div data-stagger className="no-scrollbar mt-10 flex gap-3 overflow-x-auto pb-2 md:mt-20 md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:pb-0 xl:grid-cols-3">
           {AI_FEATURES.map((feature) => (
-            <div key={feature.title} className="rounded-3xl panel p-6">
+            <div key={feature.title} className="w-[78vw] shrink-0 rounded-3xl panel p-5 md:w-auto md:p-6">
               <p className="eyebrow">AI feature</p>
               <h3 className="font-display mt-4 text-xl font-bold [font-stretch:115%]">{feature.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{feature.text}</p>
@@ -207,7 +207,7 @@ export function Services() {
           ))}
         </div>
 
-        <div data-stagger className="mt-16 border-t border-border md:mt-24">
+        <div data-stagger className="mt-12 border-t border-border md:mt-24">
           {MORE_SERVICES.map((s, i) => (
             <Link
               key={s.title}

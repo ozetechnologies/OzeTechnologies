@@ -149,14 +149,9 @@ function Sculpture({ small, animate }: { small: boolean; animate: boolean }) {
   });
 
   const wide = size.width >= 1024;
-  const compact = size.width < 640;
-  const baseScale = wide
-    ? Math.min(1, viewport.width / 4.4)
-    : compact
-      ? Math.min(0.38, viewport.width / 6.2)
-      : Math.min(0.5, viewport.width / 5.4);
-  const baseX = wide ? viewport.width * 0.2 : compact ? viewport.width * 0.16 : viewport.width * 0.18;
-  const baseY = wide ? 0.25 : compact ? -1.85 : -1.15;
+  const baseScale = wide ? Math.min(1, viewport.width / 4.4) : Math.min(0.68, viewport.width / 3.5);
+  const baseX = wide ? viewport.width * 0.2 : 0;
+  const baseY = wide ? 0.25 : 0.12;
 
   return (
     <>
@@ -309,10 +304,10 @@ export default function HeroScene() {
         gl={{ antialias: !small, alpha: true, powerPreference: "high-performance" }}
       >
         <ReadySignal onReady={() => setReady(true)} />
-        <fog attach="fog" args={["#08090d", 7, 16]} />
-        <directionalLight position={[4, 6, 5]} intensity={1.2} />
-        <pointLight position={[-4, -1, 3]} intensity={40} color={VIOLET} />
-        <pointLight position={[4, 2, -2]} intensity={30} color={BLUE} />
+        <fog attach="fog" args={["#08090d", small ? 9 : 7, small ? 18 : 16]} />
+        <directionalLight position={[4, 6, 5]} intensity={small ? 1.55 : 1.2} />
+        <pointLight position={[-4, -1, 3]} intensity={small ? 52 : 40} color={VIOLET} />
+        <pointLight position={[4, 2, -2]} intensity={small ? 40 : 30} color={BLUE} />
         <StudioEnvironment resolution={64}>
           <Lightformer form="rect" intensity={5} position={[0, 6, 2]} rotation={[Math.PI / 2, 0, 0]} scale={[12, 3, 1]} />
           <Lightformer form="rect" intensity={3} position={[-7, 1, 2]} rotation={[0, Math.PI / 2, 0]} scale={[8, 1.2, 1]} />

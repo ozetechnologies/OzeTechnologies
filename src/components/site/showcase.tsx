@@ -52,7 +52,7 @@ const CONCEPTS: { title: string; text: string; tags: string[]; visual: ReactNode
     tags: ["Flutter", "React Native"],
     phone: true,
     visual: (
-      <PhoneFrame className="mx-auto w-[26%]">
+      <PhoneFrame className="mx-auto w-[46%] sm:w-[32%] md:w-[26%]">
         <MobileMock />
       </PhoneFrame>
     ),
@@ -83,7 +83,7 @@ const CONCEPTS: { title: string; text: string; tags: string[]; visual: ReactNode
     tags: ["Courses", "Progress", "Mobile-first"],
     phone: true,
     visual: (
-      <PhoneFrame className="mx-auto w-[26%]">
+      <PhoneFrame className="mx-auto w-[46%] sm:w-[32%] md:w-[26%]">
         <EducationMock />
       </PhoneFrame>
     ),
@@ -139,7 +139,7 @@ export function Showcase() {
 
   return (
     <section id="work" className="relative border-t border-border bg-surface">
-      <div className="mx-auto max-w-[1600px] px-5 pt-24 md:px-10 md:pt-40">
+      <div className="mx-auto max-w-[1600px] px-5 pt-16 md:px-10 md:pt-40">
         <Eyebrow>What we build</Eyebrow>
         <div className="mt-8">
           <Headline
@@ -160,7 +160,10 @@ export function Showcase() {
                 <SaasMock />
               </BrowserFrame>
             </Tilt>
-            <div data-parallax="18" className="absolute -bottom-10 right-2 w-[24%] min-w-24 md:-right-6 md:w-[19%]">
+            <div
+              data-parallax="18"
+              className="mx-auto mt-5 w-[42%] max-w-40 md:absolute md:-bottom-10 md:right-2 md:mx-0 md:mt-0 md:w-[24%] md:min-w-24 md:max-w-none lg:-right-6 lg:w-[19%]"
+            >
               <PhoneFrame>
                 <MobileMock />
               </PhoneFrame>

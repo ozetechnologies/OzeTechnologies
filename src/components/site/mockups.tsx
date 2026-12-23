@@ -18,7 +18,7 @@ export function BrowserFrame({ label, children, className }: { label: string; ch
           concept / {label}
         </span>
       </div>
-      <div className="aspect-[16/10] bg-background/60 text-[0.6rem] text-muted-foreground">{children}</div>
+      <div className="bg-background/60 text-[0.6rem] text-muted-foreground max-md:min-h-[15.5rem] md:aspect-[16/10]">{children}</div>
     </div>
   );
 }
@@ -225,9 +225,9 @@ export function BusinessMock() {
       <div className="grid min-w-0 flex-1 grid-cols-4 gap-2 p-3">
         {cols.map((c, ci) => (
           <div key={c.name} className="flex flex-col gap-1.5 rounded-lg bg-surface/70 p-1.5">
-            <p className="flex items-center gap-1 text-foreground">
-              <i className={cn("size-1.5 rounded-full", ci === 3 ? "bg-primary-glow" : "bg-foreground/40")} />
-              {c.name}
+            <p className="flex min-w-0 items-center gap-1 text-foreground">
+              <i className={cn("size-1.5 shrink-0 rounded-full", ci === 3 ? "bg-primary-glow" : "bg-foreground/40")} />
+              <span className="min-w-0 leading-tight break-words">{c.name}</span>
             </p>
             {Array.from({ length: c.n }, (_, i) => (
               <div key={i} className="space-y-1 rounded-md border border-border bg-card p-1.5">

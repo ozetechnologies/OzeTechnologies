@@ -13,7 +13,7 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-border bg-background pb-16 pt-36 md:pb-24 md:pt-44">
+    <section className="relative overflow-hidden border-b border-border bg-background pb-12 pt-28 md:pb-24 md:pt-44">
       <div
         aria-hidden
         className="absolute inset-0 grid-lines [mask-image:radial-gradient(ellipse_at_70%_20%,#000,transparent_70%)]"
@@ -24,9 +24,9 @@ export function PageHero({
       />
       <div className="relative mx-auto max-w-[1600px] px-5 md:px-10">
         <Eyebrow>{eyebrow}</Eyebrow>
-        <Headline as="h1" lines={lines} className="text-metal mt-8 text-[clamp(2.1rem,6.4vw,6.4rem)]" />
+        <Headline as="h1" lines={lines} className="text-metal mt-6 text-[clamp(1.8rem,8vw,2.35rem)] sm:mt-8 sm:text-[clamp(2.1rem,6.4vw,6.4rem)]" />
         {text ? (
-          <p data-reveal className="mt-8 max-w-2xl text-lg leading-relaxed text-silver md:text-xl">
+          <p data-reveal className="mt-5 max-w-2xl text-base leading-relaxed text-silver sm:mt-8 sm:text-lg md:text-xl">
             {text}
           </p>
         ) : null}

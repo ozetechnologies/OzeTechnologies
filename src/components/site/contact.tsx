@@ -85,7 +85,7 @@ export function Contact({
   };
 
   return (
-    <section id="contact" className="relative overflow-hidden border-t border-border bg-background py-24 md:py-40">
+    <section id="contact" className="relative overflow-hidden border-t border-border bg-background py-16 md:py-40">
       <div aria-hidden className="absolute inset-0 grid-lines [mask-image:radial-gradient(ellipse_at_20%_30%,#000,transparent_65%)]" />
       <div aria-hidden data-parallax="18" className="pointer-events-none absolute -right-[10%] bottom-0 size-[70vmin] rounded-full bg-primary/25 blur-[150px]" />
       <div className="relative mx-auto grid max-w-[1600px] gap-14 px-5 md:px-10 2xl:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] 2xl:gap-20">

@@ -48,22 +48,22 @@ export function Intro() {
 
 export function TrustedCompanies() {
   return (
-    <section className="relative border-t border-border bg-surface py-24 md:py-36">
+    <section className="relative border-t border-border bg-surface py-16 md:py-36">
       <div className="mx-auto max-w-[1600px] px-5 md:px-10">
         <Eyebrow>Trusted companies</Eyebrow>
         <Headline
           lines={["Businesses already", "running on our software."]}
-          className="text-metal mt-8 text-[clamp(1.7rem,5.4vw,5.6rem)]"
+          className="text-metal mt-6 text-[2.1rem] sm:mt-8 sm:text-[clamp(1.7rem,5.4vw,5.6rem)]"
         />
         <p data-reveal className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground">
           Laboratories, jewellers, and marriage halls use OZE software for daily testing, retail, and
           hall booking.
         </p>
-        <ul data-stagger className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <ul data-stagger className="mt-8 grid grid-cols-2 gap-3 sm:mt-14 sm:gap-4 lg:grid-cols-5">
           {TRUSTED_COMPANIES.map((company) => (
-            <li key={company.name} className="rounded-3xl panel p-6">
-              <p className="font-display text-xl font-bold leading-tight [font-stretch:115%]">{company.name}</p>
-              <p className="eyebrow mt-4">{company.sector}</p>
+            <li key={company.name} className="rounded-3xl panel p-4 sm:p-6">
+              <p className="font-display text-base font-bold leading-tight [font-stretch:115%] sm:text-xl">{company.name}</p>
+              <p className="eyebrow mt-3 sm:mt-4">{company.sector}</p>
             </li>
           ))}
         </ul>
@@ -77,7 +77,7 @@ const CORE = { x: 50, y: 52 };
 export function Tech() {
   const [active, setActive] = useState<string | null>(null);
   return (
-    <section id="solutions" className="relative overflow-hidden border-t border-border bg-background py-24 md:py-40">
+    <section id="solutions" className="relative overflow-hidden border-t border-border bg-background py-16 md:py-40">
       <div aria-hidden className="absolute inset-0 grid-lines [mask-image:radial-gradient(ellipse_at_center,#000,transparent_72%)]" />
       <div className="relative mx-auto max-w-[1600px] px-5 md:px-10">
         <div className="flex flex-col items-start gap-8 lg:items-center lg:text-center">
@@ -174,8 +174,8 @@ export function Industries() {
   if (!current) return null;
   const Icon = current.icon;
   return (
-    <section className="relative border-t border-border bg-surface py-24 md:py-40">
-      <div className="mx-auto grid max-w-[1600px] gap-12 px-5 md:px-10 2xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] 2xl:gap-20">
+    <section className="relative border-t border-border bg-surface py-16 md:py-40">
+      <div className="mx-auto grid max-w-[1600px] gap-8 px-5 md:gap-12 md:px-10 2xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] 2xl:gap-20">
         <div className="2xl:sticky 2xl:top-32 2xl:self-start">
           <Eyebrow>Industries</Eyebrow>
           <Headline lines={["Built for", "your sector."]} className="text-metal mt-8 text-[clamp(1.6rem,3.1vw,3.6rem)]" />
@@ -252,7 +252,7 @@ export function Process() {
   }, []);
 
   return (
-    <section className="relative border-t border-border bg-background py-24 md:py-40">
+    <section className="relative border-t border-border bg-background py-16 md:py-40">
       <div className="mx-auto max-w-[1600px] px-5 md:px-10">
         <Eyebrow>Development process</Eyebrow>
         <Headline lines={["Six steps.", "No guesswork."]} className="text-metal mt-8 text-[clamp(1.9rem,7vw,7.5rem)]" />
@@ -290,7 +290,7 @@ export function Process() {
 
 export function Why() {
   return (
-    <section id="about" className="relative overflow-hidden border-t border-border bg-surface py-24 md:py-40">
+    <section id="about" className="relative overflow-hidden border-t border-border bg-surface py-16 md:py-40">
       <div aria-hidden data-parallax="20" className="pointer-events-none absolute -left-[10%] top-1/3 size-[50vmin] rounded-full bg-primary/15 blur-[130px]" />
       <div className="relative mx-auto max-w-[1600px] px-5 md:px-10">
         <div>

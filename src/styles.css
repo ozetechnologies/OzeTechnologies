@@ -140,6 +140,7 @@
   }
   html {
     background-color: var(--color-background);
+    scroll-padding-top: 6.5rem;
   }
   body {
     background-color: var(--color-background);
@@ -186,8 +187,10 @@
 @utility line-mask {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.1em;
-  margin-bottom: -0.1em;
+  padding-top: 0.16em;
+  padding-bottom: 0.12em;
+  margin-top: -0.16em;
+  margin-bottom: -0.12em;
 }
 
 @utility grid-lines {
@@ -262,11 +265,11 @@ body:has([data-scene-ready="true"]) .hero-sculpture-fallback {
 .hero-sculpture-ring {
   position: absolute;
   left: 50%;
-  top: 78%;
+  top: 46%;
   translate: -50% -50%;
 }
 .hero-sculpture-core {
-  width: min(28vmin, 180px);
+  width: min(36vmin, 210px);
   aspect-ratio: 1;
   clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
   background:
@@ -280,21 +283,21 @@ body:has([data-scene-ready="true"]) .hero-sculpture-fallback {
   box-shadow: inset 0 0 18px color-mix(in oklab, var(--primary) 25%, transparent);
 }
 .hero-sculpture-ring-a {
-  width: min(40vmin, 250px);
-  height: min(16vmin, 100px);
+  width: min(52vmin, 300px);
+  height: min(20vmin, 120px);
   rotate: 18deg;
   animation: sculpture-spin 18s linear infinite;
 }
 .hero-sculpture-ring-b {
-  width: min(48vmin, 300px);
-  height: min(20vmin, 124px);
+  width: min(62vmin, 360px);
+  height: min(24vmin, 150px);
   rotate: -28deg;
   border-color: color-mix(in oklab, #6f5cff 45%, transparent);
   animation: sculpture-spin 24s linear infinite reverse;
 }
 .hero-sculpture-ring-c {
-  width: min(56vmin, 350px);
-  height: min(24vmin, 148px);
+  width: min(72vmin, 420px);
+  height: min(30vmin, 180px);
   rotate: 62deg;
   border-color: color-mix(in oklab, #5aa2ff 40%, transparent);
   animation: sculpture-spin 30s linear infinite;
@@ -338,7 +341,7 @@ body:has([data-scene-ready="true"]) .hero-sculpture-fallback {
 
 @utility hero-rise {
   display: block;
-  transform: translateY(115%);
+  transform: translateY(130%);
   animation: rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 

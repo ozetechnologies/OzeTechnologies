@@ -28,7 +28,7 @@ export function SiteMotion() {
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>("[data-lines]").forEach((el) => {
         gsap.from(el.querySelectorAll("[data-line]"), {
-          yPercent: 118,
+          yPercent: 136,
           duration: 1.15,
           ease: "power4.out",
           stagger: 0.1,
