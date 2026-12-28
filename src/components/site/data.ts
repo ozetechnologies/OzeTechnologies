@@ -796,8 +796,8 @@ export const TRUSTED_COMPANIES = [
   { name: "ARS Lab", sector: "Gold laboratory" },
   { name: "Golf Lab", sector: "Gold laboratory" },
   { name: "Aneel Gold Lab", sector: "Gold laboratory" },
-  { name: "Royal Mention", sector: "Marriage hall" },
-  { name: "Kasar-e-Sultan", sector: "Marriage hall" },
+  { name: "The Royal Mansion", sector: "Marriage hall" },
+  { name: "Qasr e Sultan", sector: "Marriage hall" },
   { name: "Empire Marquee", sector: "Marriage hall" },
   { name: "DGP (Daniyal Jeweller)", sector: "Jewellery" },
 ] as const;
