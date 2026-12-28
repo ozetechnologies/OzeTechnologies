@@ -146,7 +146,7 @@ export function Showcase() {
             lines={["From ideas to", "digital reality."]}
             className="text-metal text-[clamp(1.7rem,5.8vw,6.5rem)]"
           />
-          <p data-reveal className="mt-8 max-w-xl text-sm leading-relaxed text-muted-foreground">
+          <p data-reveal className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
             The interfaces below are concept demonstrations of the kinds of products we engineer —
             illustrative designs, not client work.
           </p>

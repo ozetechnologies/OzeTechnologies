@@ -29,7 +29,7 @@ function ServicesPage() {
               <Tilt key={service.id} className="flex h-full flex-col rounded-3xl panel p-6 md:p-8">
                 <span className="eyebrow">{String(i + 1).padStart(2, "0")}</span>
                 <h2 className="font-display mt-5 text-2xl font-bold [font-stretch:115%]">{service.title}</h2>
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{service.desc}</p>
+                <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">{service.desc}</p>
                 <div className="mt-6 flex flex-wrap gap-2">
                   {service.capabilities.map((cap) => (
                     <span key={cap} className="rounded-full border border-border px-3 py-1 font-mono text-[0.65rem] text-silver">

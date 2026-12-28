@@ -172,8 +172,8 @@ export function Services() {
             <span className="eyebrow text-silver">02 — Intelligence</span>
             <NeuralVisual />
             <h3 className="font-display-x mt-2 text-2xl md:text-3xl">{ai.title}</h3>
-            <p className="mt-4 text-sm text-silver">{ai.text}</p>
-            <ul className="mt-5 grid gap-2 text-sm text-silver">
+            <p className="mt-4 text-base leading-relaxed text-silver">{ai.text}</p>
+            <ul className="mt-5 grid gap-2 text-base leading-relaxed text-silver">
               <li>Website and WhatsApp chatbots</li>
               <li>AI follow-ups and booking automation</li>
               <li>Assistants that search your business records</li>
@@ -189,7 +189,7 @@ export function Services() {
               </div>
               <div className="my-8">{SMALL_VISUAL[s.key]}</div>
               <h3 className="font-display text-xl font-bold leading-tight [font-stretch:115%] md:text-2xl">{s.title}</h3>
-              <p className="mt-3 text-sm text-muted-foreground">{s.text}</p>
+              <p className="mt-3 text-base leading-relaxed text-muted-foreground">{s.text}</p>
               <div className="mt-6">
                 <Explore />
               </div>
@@ -219,7 +219,7 @@ export function Services() {
               <h3 className="font-display text-xl font-bold leading-tight [font-stretch:118%] transition-transform duration-500 group-hover:translate-x-3 md:text-4xl">
                 {s.title}
               </h3>
-              <p className="col-start-2 text-sm text-muted-foreground md:col-start-auto">{s.text}</p>
+              <p className="col-start-2 text-base leading-relaxed text-muted-foreground md:col-start-auto md:text-lg">{s.text}</p>
               <span className="col-start-3 row-start-1 grid size-11 md:row-start-auto place-items-center rounded-full border border-border text-silver transition-all duration-500 group-hover:rotate-[360deg] group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground md:col-start-auto md:size-14">
                 <s.icon className="size-5" />
               </span>
