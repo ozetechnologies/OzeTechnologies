@@ -1,106 +1,22 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef } from "react";
+import { Link } from "@tanstack/react-router";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { PRODUCTS } from "./data";
 import { Eyebrow, Headline, Tilt } from "./primitives";
-import {
-  AiMock,
-  BookingMock,
-  BrowserFrame,
-  BusinessMock,
-  CommerceMock,
-  EducationMock,
-  EnterpriseMock,
-  MobileMock,
-  PhoneFrame,
-  SaasMock,
-} from "./mockups";
-
-const CONCEPTS: { title: string; text: string; tags: string[]; visual: ReactNode; phone?: boolean }[] = [
-  {
-    title: "Enterprise management systems",
-    text: "Approvals, records and operations in one controlled workspace.",
-    tags: ["Roles", "Workflows", "Audit trail"],
-    visual: (
-      <BrowserFrame label="enterprise-suite">
-        <EnterpriseMock />
-      </BrowserFrame>
-    ),
-  },
-  {
-    title: "AI-powered applications",
-    text: "Assistants that answer from your own data, with sources.",
-    tags: ["LLMs", "RAG", "Agents"],
-    visual: (
-      <BrowserFrame label="ai-assistant">
-        <AiMock />
-      </BrowserFrame>
-    ),
-  },
-  {
-    title: "E-commerce platforms",
-    text: "Catalogue, cart and checkout tuned for speed.",
-    tags: ["Storefront", "Payments", "Inventory"],
-    visual: (
-      <BrowserFrame label="storefront">
-        <CommerceMock />
-      </BrowserFrame>
-    ),
-  },
-  {
-    title: "Mobile applications",
-    text: "Polished iOS and Android experiences.",
-    tags: ["Flutter", "React Native"],
-    phone: true,
-    visual: (
-      <PhoneFrame className="mx-auto w-[46%] sm:w-[32%] md:w-[26%]">
-        <MobileMock />
-      </PhoneFrame>
-    ),
-  },
-  {
-    title: "Booking systems",
-    text: "Availability, scheduling and confirmations without the back-and-forth.",
-    tags: ["Calendar", "Reminders", "Payments"],
-    visual: (
-      <BrowserFrame label="booking-engine">
-        <BookingMock />
-      </BrowserFrame>
-    ),
-  },
-  {
-    title: "Business management platforms",
-    text: "Pipelines, tasks and teams in a single view.",
-    tags: ["CRM", "Pipeline", "Reporting"],
-    visual: (
-      <BrowserFrame label="business-hub">
-        <BusinessMock />
-      </BrowserFrame>
-    ),
-  },
-  {
-    title: "Educational applications",
-    text: "Courses, progress and lessons learners return to.",
-    tags: ["Courses", "Progress", "Mobile-first"],
-    phone: true,
-    visual: (
-      <PhoneFrame className="mx-auto w-[46%] sm:w-[32%] md:w-[26%]">
-        <EducationMock />
-      </PhoneFrame>
-    ),
-  },
-];
 
 export function Showcase() {
   const stage = useRef<HTMLDivElement>(null);
   const pin = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const fill = useRef<HTMLSpanElement>(null);
+  const featured = PRODUCTS[0];
+  const rest = PRODUCTS.slice(1);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      // The featured dashboard rises out of perspective as it scrolls in.
       gsap.fromTo(
         stage.current,
         { rotateX: 28, scale: 0.86, y: 80, opacity: 0.4 },
@@ -137,6 +53,8 @@ export function Showcase() {
     return () => mm.revert();
   }, []);
 
+  if (!featured) return null;
+
   return (
     <section id="work" className="relative border-t border-border bg-surface">
       <div className="mx-auto max-w-[1600px] px-5 pt-16 md:px-10 md:pt-40">
@@ -147,31 +65,29 @@ export function Showcase() {
             className="text-metal text-[clamp(1.7rem,5.8vw,6.5rem)]"
           />
           <p data-reveal className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-            The interfaces below are concept demonstrations of the kinds of products we engineer —
-            illustrative designs, not client work.
+            Screens from the industry products we build for gold laboratories, jewellery shops,
+            workshops, inventory teams, restaurants, and marriage halls.
           </p>
         </div>
 
         <div className="relative mt-16 [perspective:1600px] md:mt-24">
           <div aria-hidden className="absolute inset-x-[10%] top-1/4 -z-0 h-1/2 rounded-full bg-primary/30 blur-[120px]" />
           <div ref={stage} className="relative mx-auto max-w-6xl origin-bottom">
-            <Tilt max={3} className="rounded-xl">
-              <BrowserFrame label="saas-analytics">
-                <SaasMock />
-              </BrowserFrame>
+            <Tilt max={3} className="overflow-hidden rounded-xl">
+              <Link to="/products/$slug" params={{ slug: featured.slug }} className="block">
+                <img
+                  src={featured.image}
+                  alt={featured.imageAlt}
+                  width={1280}
+                  height={800}
+                  className="aspect-[16/10] w-full bg-card object-contain object-center"
+                />
+              </Link>
             </Tilt>
-            <div
-              data-parallax="18"
-              className="mx-auto mt-5 w-[42%] max-w-40 md:absolute md:-bottom-10 md:right-2 md:mx-0 md:mt-0 md:w-[24%] md:min-w-24 md:max-w-none lg:-right-6 lg:w-[19%]"
-            >
-              <PhoneFrame>
-                <MobileMock />
-              </PhoneFrame>
-            </div>
           </div>
-          <div data-reveal className="mx-auto mt-16 flex max-w-6xl flex-wrap items-baseline justify-between gap-3 border-t border-border pt-5">
-            <h3 className="font-display text-xl font-bold [font-stretch:115%] md:text-2xl">SaaS dashboards</h3>
-            <p className="eyebrow">Concept 01 · Analytics · Billing · Multi-tenant</p>
+          <div data-reveal className="mx-auto mt-8 flex max-w-6xl flex-wrap items-baseline justify-between gap-3 border-t border-border pt-5 md:mt-10">
+            <h3 className="font-display text-xl font-bold [font-stretch:115%] md:text-2xl">{featured.name}</h3>
+            <p className="eyebrow">{featured.eyebrow}</p>
           </div>
         </div>
       </div>
@@ -180,29 +96,31 @@ export function Showcase() {
         <div className="no-scrollbar overflow-x-auto py-16 lg:overflow-visible lg:py-0">
           <div ref={track} className="flex w-max snap-x gap-5 px-5 md:gap-8 md:px-10 lg:snap-none">
             <div className="hidden w-[26vw] shrink-0 flex-col justify-center lg:flex">
-              <p className="eyebrow">Seven more concepts</p>
+              <p className="eyebrow">Five more products</p>
               <p className="mt-4 font-display text-4xl font-bold leading-none [font-stretch:115%]">
                 Keep scrolling <span className="text-accent-gradient">→</span>
               </p>
             </div>
-            {CONCEPTS.map((c, i) => (
-              <article key={c.title} className="w-[84vw] shrink-0 snap-center sm:w-[520px] lg:w-[620px]">
-                <Tilt max={5} className="flex aspect-[16/11] items-center rounded-2xl panel p-4 md:p-6">
-                  <div className="w-full">{c.visual}</div>
+            {rest.map((product, i) => (
+              <article key={product.slug} className="w-[84vw] shrink-0 snap-center sm:w-[520px] lg:w-[620px]">
+                <Tilt max={5} className="overflow-hidden rounded-2xl panel">
+                  <Link to="/products/$slug" params={{ slug: product.slug }} className="block">
+                    <img
+                      src={product.image}
+                      alt={product.imageAlt}
+                      width={1280}
+                      height={800}
+                      loading="lazy"
+                      className="aspect-[16/10] w-full bg-card object-contain object-center"
+                    />
+                  </Link>
                 </Tilt>
                 <div className="mt-5 flex items-start justify-between gap-4">
                   <div className="min-w-0">
-                    <h3 className="font-display text-lg font-bold [font-stretch:115%] md:text-xl">{c.title}</h3>
-                    <p className="mt-1.5 text-sm text-muted-foreground">{c.text}</p>
+                    <h3 className="font-display text-lg font-bold [font-stretch:115%] md:text-xl">{product.name}</h3>
+                    <p className="mt-1.5 text-base leading-relaxed text-muted-foreground">{product.summary}</p>
                   </div>
-                  <span className="eyebrow shrink-0">Concept 0{i + 2}</span>
-                </div>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {c.tags.map((t) => (
-                    <span key={t} className="rounded-full border border-border px-3 py-1 font-mono text-[0.65rem] text-silver">
-                      {t}
-                    </span>
-                  ))}
+                  <span className="eyebrow shrink-0">0{i + 2}</span>
                 </div>
               </article>
             ))}

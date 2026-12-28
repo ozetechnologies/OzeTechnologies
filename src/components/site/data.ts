@@ -540,6 +540,8 @@ export const PRODUCTS = [
     path: "/products/gold-laboratory-software",
     eyebrow: "Gold Industry ERP",
     name: "Gold Laboratory Software",
+    image: "/products/gold-laboratory-software.jpg",
+    imageAlt: "Gold laboratory software dashboard with trade balance, cash, and gold entries",
     summary:
       "Purpose-built for gold testing labs — connect your instruments, track every sample, and issue accurate purity certificates without the paperwork backlog.",
     features: [
@@ -580,6 +582,8 @@ export const PRODUCTS = [
     path: "/products/blinko-jewelry-management-software",
     eyebrow: "Jewelry Retail ERP",
     name: "Blinko Jewelry Management Software",
+    image: "/products/blinko-jewelry-management-software.jpg",
+    imageAlt: "Blinko jewellery shop dashboard with retail, wholesale, and stock totals",
     summary:
       "A complete jewelry business system — inventory, billing, and customers in one place, built for showrooms that need speed at the counter and control behind it.",
     features: [
@@ -617,6 +621,8 @@ export const PRODUCTS = [
   },
   {
     slug: "karkhana-software",
+    image: "/products/karkhana-software.jpg",
+    imageAlt: "Karkhana workshop dashboard with production, workers, and labour totals",
     path: "/products/karkhana-software",
     eyebrow: "Gold Industry ERP",
     name: "Karkhana Software",
@@ -659,6 +665,8 @@ export const PRODUCTS = [
     slug: "stock-handler-pro",
     path: "/products/stock-handler-pro",
     eyebrow: "Stock Handler ERP",
+    image: "/products/stock-handler-pro.jpg",
+    imageAlt: "Stock Handler Pro dashboard with stock quantity, value, and product mix",
     name: "Stock Handler Pro",
     summary:
       "Complete inventory control for gold and jewelry businesses — track every item, every branch, and every gram in real time, without spreadsheets or guesswork.",
@@ -700,6 +708,8 @@ export const PRODUCTS = [
     path: "/products/restaurant-management-software",
     eyebrow: "Restaurant Operations",
     name: "Restaurant App",
+    image: "/products/restaurant-management-software.jpg",
+    imageAlt: "Restaurant operations screens on a laptop, tablet, and phone",
     summary:
       "Built for restaurants that need one system for orders, stock, inventory, bookings, sales, and profit or loss — on the counter terminal, tablets, and Android phones.",
     features: [
@@ -740,6 +750,8 @@ export const PRODUCTS = [
     path: "/products/marriage-hall-booking-software",
     eyebrow: "Hall Booking",
     name: "Marriage Hall Booking Software",
+    image: "/products/marriage-hall-booking-software.jpg",
+    imageAlt: "Marriage hall booking dashboard with bookings, guests, revenue, and occupancy",
     summary:
       "For marriage halls that need to book the hall against calendar dates, see which days are free, and keep every reservation in one record.",
     features: [
