@@ -35,7 +35,8 @@ function Ring({
   const ref = useRef<THREE.Group>(null);
   useFrame((state) => {
     if (!ref.current || !animate) return;
-    ref.current.rotation[axis] = state.clock.elapsedTime * speed + scroll.current * 2.4 * Math.sign(speed);
+    ref.current.rotation[axis] =
+      state.clock.elapsedTime * speed + scroll.current * 2.4 * Math.sign(speed);
   });
   return (
     <group rotation={tilt}>
@@ -46,7 +47,12 @@ function Ring({
         </mesh>
         <mesh position={[radius, 0, 0]}>
           <sphereGeometry args={[tube * 2.2, 20, 20]} />
-          <meshStandardMaterial color={BLUE} emissive={VIOLET} emissiveIntensity={3} toneMapped={false} />
+          <meshStandardMaterial
+            color={BLUE}
+            emissive={VIOLET}
+            emissiveIntensity={3}
+            toneMapped={false}
+          />
         </mesh>
       </group>
     </group>
@@ -105,7 +111,11 @@ function Sculpture({ small, animate }: { small: boolean; animate: boolean }) {
       const a = rnd() * Math.PI * 2;
       const r = 2.6 + rnd() * 1.6;
       return {
-        position: [Math.cos(a) * r, (rnd() - 0.5) * 3.4, Math.sin(a) * r - 0.5] as [number, number, number],
+        position: [Math.cos(a) * r, (rnd() - 0.5) * 3.4, Math.sin(a) * r - 0.5] as [
+          number,
+          number,
+          number,
+        ],
         scale: 0.05 + rnd() * 0.13,
         speed: 0.6 + rnd() * 1.4,
         accent: rnd() > 0.72,
@@ -166,15 +176,52 @@ function Sculpture({ small, animate }: { small: boolean; animate: boolean }) {
             <meshBasicMaterial color={VIOLET} wireframe transparent opacity={0.28} />
           </mesh>
         </group>
-        <Ring radius={1.62} tube={0.05} tilt={[0.5, 0, 0.3]} speed={0.28} axis="y" scroll={scroll} animate={animate} />
-        <Ring radius={1.95} tube={0.028} tilt={[1.2, 0.4, 0]} speed={-0.2} axis="x" scroll={scroll} animate={animate} />
-        <Ring radius={2.3} tube={0.065} tilt={[-0.35, 0.2, 1.1]} speed={0.14} axis="y" scroll={scroll} animate={animate} />
+        <Ring
+          radius={1.62}
+          tube={0.05}
+          tilt={[0.5, 0, 0.3]}
+          speed={0.28}
+          axis="y"
+          scroll={scroll}
+          animate={animate}
+        />
+        <Ring
+          radius={1.95}
+          tube={0.028}
+          tilt={[1.2, 0.4, 0]}
+          speed={-0.2}
+          axis="x"
+          scroll={scroll}
+          animate={animate}
+        />
+        <Ring
+          radius={2.3}
+          tube={0.065}
+          tilt={[-0.35, 0.2, 1.1]}
+          speed={0.14}
+          axis="y"
+          scroll={scroll}
+          animate={animate}
+        />
         {shards.map((s, i) => (
-          <FloatShard key={i} speed={animate ? s.speed : 0} animate={animate} position={s.position} scale={s.scale}>
+          <FloatShard
+            key={i}
+            speed={animate ? s.speed : 0}
+            animate={animate}
+            position={s.position}
+            scale={s.scale}
+          >
             <mesh>
               <octahedronGeometry args={[1, 0]} />
               {s.accent ? (
-                <meshStandardMaterial color={BLUE} emissive={VIOLET} emissiveIntensity={1.6} metalness={0.6} roughness={0.3} flatShading />
+                <meshStandardMaterial
+                  color={BLUE}
+                  emissive={VIOLET}
+                  emissiveIntensity={1.6}
+                  metalness={0.6}
+                  roughness={0.3}
+                  flatShading
+                />
               ) : (
                 <meshStandardMaterial color={STEEL} metalness={1} roughness={0.25} flatShading />
               )}
@@ -186,7 +233,14 @@ function Sculpture({ small, animate }: { small: boolean; animate: boolean }) {
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[dustPositions, 3]} />
         </bufferGeometry>
-        <pointsMaterial color={STEEL} size={0.022} sizeAttenuation transparent opacity={0.55} depthWrite={false} />
+        <pointsMaterial
+          color={STEEL}
+          size={0.022}
+          sizeAttenuation
+          transparent
+          opacity={0.55}
+          depthWrite={false}
+        />
       </points>
     </>
   );
@@ -214,14 +268,25 @@ function Lightformer({
     material.color.set(color).multiplyScalar(intensity);
   }, [color, intensity]);
   return (
-    <mesh ref={ref} scale={scale} {...(position ? { position } : {})} {...(rotation ? { rotation } : {})}>
+    <mesh
+      ref={ref}
+      scale={scale}
+      {...(position ? { position } : {})}
+      {...(rotation ? { rotation } : {})}
+    >
       {form === "ring" ? <ringGeometry args={[0.25, 0.5, 64]} /> : <planeGeometry args={[1, 1]} />}
       <meshBasicMaterial toneMapped={false} side={THREE.DoubleSide} />
     </mesh>
   );
 }
 
-function StudioEnvironment({ children, resolution = 64 }: { children: ReactNode; resolution?: number }) {
+function StudioEnvironment({
+  children,
+  resolution = 64,
+}: {
+  children: ReactNode;
+  resolution?: number;
+}) {
   const gl = useThree((state) => state.gl);
   const scene = useThree((state) => state.scene);
   const camera = useRef<THREE.CubeCamera>(null);
@@ -286,17 +351,15 @@ export default function HeroScene() {
   useEffect(() => {
     const el = wrap.current;
     if (!el) return;
-    const io = new IntersectionObserver((entries) => setVisible(entries[0]?.isIntersecting ?? true));
+    const io = new IntersectionObserver((entries) =>
+      setVisible(entries[0]?.isIntersecting ?? true),
+    );
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
   return (
-    <div
-      ref={wrap}
-      data-scene-ready={ready ? "true" : undefined}
-      className="h-full w-full"
-    >
+    <div ref={wrap} data-scene-ready={ready ? "true" : undefined} className="h-full w-full">
       <Canvas
         dpr={small ? 1 : [1, 1.35]}
         frameloop={reduce ? "demand" : visible ? "always" : "never"}
@@ -309,10 +372,36 @@ export default function HeroScene() {
         <pointLight position={[-4, -1, 3]} intensity={small ? 52 : 40} color={VIOLET} />
         <pointLight position={[4, 2, -2]} intensity={small ? 40 : 30} color={BLUE} />
         <StudioEnvironment resolution={64}>
-          <Lightformer form="rect" intensity={5} position={[0, 6, 2]} rotation={[Math.PI / 2, 0, 0]} scale={[12, 3, 1]} />
-          <Lightformer form="rect" intensity={3} position={[-7, 1, 2]} rotation={[0, Math.PI / 2, 0]} scale={[8, 1.2, 1]} />
-          <Lightformer form="rect" intensity={6} color={VIOLET} position={[7, -1, 1]} rotation={[0, -Math.PI / 2, 0]} scale={[8, 2.5, 1]} />
-          <Lightformer form="ring" intensity={4} color={BLUE} position={[0, -5, -4]} rotation={[-Math.PI / 2, 0, 0]} scale={[6, 6, 6]} />
+          <Lightformer
+            form="rect"
+            intensity={5}
+            position={[0, 6, 2]}
+            rotation={[Math.PI / 2, 0, 0]}
+            scale={[12, 3, 1]}
+          />
+          <Lightformer
+            form="rect"
+            intensity={3}
+            position={[-7, 1, 2]}
+            rotation={[0, Math.PI / 2, 0]}
+            scale={[8, 1.2, 1]}
+          />
+          <Lightformer
+            form="rect"
+            intensity={6}
+            color={VIOLET}
+            position={[7, -1, 1]}
+            rotation={[0, -Math.PI / 2, 0]}
+            scale={[8, 2.5, 1]}
+          />
+          <Lightformer
+            form="ring"
+            intensity={4}
+            color={BLUE}
+            position={[0, -5, -4]}
+            rotation={[-Math.PI / 2, 0, 0]}
+            scale={[6, 6, 6]}
+          />
           <Lightformer form="rect" intensity={2} position={[0, 0, 9]} scale={[3, 8, 1]} />
         </StudioEnvironment>
         <Sculpture small={small} animate={!reduce} />

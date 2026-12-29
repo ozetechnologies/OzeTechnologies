@@ -59,7 +59,7 @@ export const PAGE_META = {
   "/about": {
     title: "About — OZE Technologies",
     description:
-      "OZE Technologies is a software engineering studio in Islamabad building reliable digital products for growing businesses.",
+      "OZE Technologies is a software studio in I-8 Markaz, Islamabad, building custom software, industry systems, AI chatbots, and automation.",
   },
   "/contact": {
     title: "Contact — OZE Technologies",
@@ -72,7 +72,8 @@ export const PAGE_META = {
   },
   "/portfolio": {
     title: "Work — OZE Technologies",
-    description: "Industry software from OZE Technologies for laboratories, jewellery, restaurants, and marriage halls.",
+    description:
+      "Industry software from OZE Technologies for laboratories, jewellery, restaurants, and marriage halls.",
   },
   "/our-history": {
     title: "Our History — OZE Technologies",
@@ -320,7 +321,12 @@ export const SERVICE_DETAILS = [
 
 export const TECH = [
   { name: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript"], x: 16, y: 18 },
-  { name: "Backend", items: ["Python", "Node.js", "ASP.NET Core", "Django", "FastAPI"], x: 84, y: 18 },
+  {
+    name: "Backend",
+    items: ["Python", "Node.js", "ASP.NET Core", "Django", "FastAPI"],
+    x: 84,
+    y: 18,
+  },
   { name: "Mobile", items: ["Flutter", "React Native"], x: 9, y: 54 },
   { name: "AI", items: ["Chatbots", "AI Automation", "LLMs", "RAG", "AI Agents"], x: 91, y: 54 },
   { name: "Databases", items: ["PostgreSQL", "SQL Server", "MongoDB", "Redis"], x: 20, y: 87 },
@@ -429,32 +435,76 @@ export const FAQS = [
 ] as const;
 
 export const VALUES = [
-  { title: "Mission driven", desc: "We focus on shipping working business outcomes, not just lines of code." },
-  { title: "Quality engineering", desc: "Built with production stability in mind, with senior oversight on the work." },
-  { title: "Transparency", desc: "Clear communication and visible progress. You own the product." },
-  { title: "Long-term partnership", desc: "We remain available after launch so the software can keep scaling." },
+  {
+    title: "Mission driven",
+    desc: "We focus on shipping working business outcomes, not just lines of code.",
+  },
+  {
+    title: "Quality engineering",
+    desc: "Built with production stability in mind, with senior engineering oversight on the work.",
+  },
+  {
+    title: "Transparency",
+    desc: "Clear communication and visible progress. You own the product, with no vendor lock-in.",
+  },
+  {
+    title: "Long-term partnership",
+    desc: "We remain available after launch so the software can keep running and scaling.",
+  },
 ] as const;
+
+export const ABOUT_STATS = [
+  { value: "40+", label: "Projects delivered" },
+  { value: "99%", label: "Client satisfaction" },
+  { value: "5+", label: "Years experience" },
+  { value: "15+", label: "Expert engineers" },
+] as const;
+
+export const ABOUT_PILLARS = [
+  {
+    title: "Engineering with purpose",
+    text: "We use modern engineering where it creates measurable value — automation, clearer records, and faster decisions.",
+  },
+  {
+    title: "Workflow-first",
+    text: "Every product is designed around how teams actually work, so adoption is easy and daily work gets simpler.",
+  },
+  {
+    title: "Built for scale",
+    text: "From a single counter to a growing operation, the systems stay secure, flexible, and ready to expand.",
+  },
+] as const;
+
+export const ABOUT_STORY = {
+  mission:
+    "To make advanced technology accessible, practical, and impactful for every organization.",
+  missionText:
+    "We build tools that let teams focus on the work that matters, while software handles the repetitive steps behind the scenes.",
+  vision: "A future where intelligent systems support the people who run the business.",
+  visionText:
+    "We want workplaces where records are current, decisions use live information, and staff spend less time chasing process.",
+} as const;
 
 export const TEAM = [
   {
-    name: "Ahmed Khan",
+    name: "Haroon Siddique",
     role: "Founder & CEO",
-    bio: "Leads product strategy and client partnerships, with 8+ years building software for growing teams.",
+    bio: "Leads product strategy and client partnerships, with 15+ years building software for growing teams.",
   },
   {
-    name: "Sara Malik",
-    role: "Lead Product Designer",
-    bio: "Designs intuitive interfaces from real user flows, turning complex workflows into simple experiences.",
+    name: "Abdullah",
+    role: "CTO",
+    bio: "Leads technical architecture and engineering decisions, with 5+ years building and shipping production software.",
   },
   {
-    name: "Bilal Ahmad",
-    role: "Head of Engineering",
-    bio: "Oversees architecture and code quality across every project, from first sprint to long-term support.",
+    name: "Asad",
+    role: "Marketing Manager",
+    bio: "Shapes how OZE presents its work, so laboratories, jewellery businesses, and growing companies can see the systems we build.",
   },
   {
-    name: "Hina Raza",
-    role: "Client Success Manager",
-    bio: "Keeps every engagement on track with clear communication and weekly progress across active sprints.",
+    name: "M Faisal Lodhi",
+    role: "Full Stack Developer",
+    bio: "Builds web and product features end to end, from interface through APIs and the data behind daily operations.",
   },
 ] as const;
 
@@ -571,10 +621,19 @@ export const PRODUCTS = [
       },
     ],
     workflow: [
-      { step: "Sample Intake", desc: "Log customer sample with weight, item type, and reference ID." },
-      { step: "Instrument Reading", desc: "XRF/assay result pulled in automatically or entered manually." },
+      {
+        step: "Sample Intake",
+        desc: "Log customer sample with weight, item type, and reference ID.",
+      },
+      {
+        step: "Instrument Reading",
+        desc: "XRF/assay result pulled in automatically or entered manually.",
+      },
       { step: "Verification", desc: "Lab technician reviews and confirms the purity result." },
-      { step: "Certificate Issued", desc: "Hallmark certificate generated and sent to the customer." },
+      {
+        step: "Certificate Issued",
+        desc: "Hallmark certificate generated and sent to the customer.",
+      },
     ],
   },
   {
@@ -615,8 +674,14 @@ export const PRODUCTS = [
     workflow: [
       { step: "Customer Arrives", desc: "Browse catalog or request custom designs in real-time." },
       { step: "Item Selection", desc: "Search inventory, check purity, weight, and live pricing." },
-      { step: "Quote & Billing", desc: "Generate quotes instantly, apply discounts, print receipts." },
-      { step: "Sale Recorded", desc: "Transaction saved with full traceability for reports and compliance." },
+      {
+        step: "Quote & Billing",
+        desc: "Generate quotes instantly, apply discounts, print receipts.",
+      },
+      {
+        step: "Sale Recorded",
+        desc: "Transaction saved with full traceability for reports and compliance.",
+      },
     ],
   },
   {
@@ -657,7 +722,10 @@ export const PRODUCTS = [
     workflow: [
       { step: "Gold Issue", desc: "Raw gold weight issued to karigar against a job order." },
       { step: "Production", desc: "Piece moves through casting, filing, polishing, and setting." },
-      { step: "Return & Reconcile", desc: "Finished piece weighed in, wastage and loss reconciled." },
+      {
+        step: "Return & Reconcile",
+        desc: "Finished piece weighed in, wastage and loss reconciled.",
+      },
       { step: "Settlement", desc: "Making charges calculated and karigar ledger updated." },
     ],
   },
@@ -697,10 +765,22 @@ export const PRODUCTS = [
       },
     ],
     workflow: [
-      { step: "Stock In", desc: "New purchase or production entry added with weight, purity, and tag." },
-      { step: "Track & Transfer", desc: "Item tracked live, moved between branches or counters as needed." },
-      { step: "Sale / Stock-Take", desc: "Item sold and billed, or verified during physical stock-take." },
-      { step: "Reconcile & Report", desc: "Stock ledger auto-updates, reports generated for owner review." },
+      {
+        step: "Stock In",
+        desc: "New purchase or production entry added with weight, purity, and tag.",
+      },
+      {
+        step: "Track & Transfer",
+        desc: "Item tracked live, moved between branches or counters as needed.",
+      },
+      {
+        step: "Sale / Stock-Take",
+        desc: "Item sold and billed, or verified during physical stock-take.",
+      },
+      {
+        step: "Reconcile & Report",
+        desc: "Stock ledger auto-updates, reports generated for owner review.",
+      },
     ],
   },
   {
@@ -739,10 +819,22 @@ export const PRODUCTS = [
       },
     ],
     workflow: [
-      { step: "Take the Order", desc: "Staff enter the order on the terminal, tablet, or Android phone." },
-      { step: "Prepare & Update Stock", desc: "The kitchen works the order while ingredient stock is updated." },
-      { step: "Serve & Bill", desc: "The table or takeaway order is closed and the sale is recorded." },
-      { step: "Review the Day", desc: "Sales, stock, bookings, and profit or loss are ready for the owner." },
+      {
+        step: "Take the Order",
+        desc: "Staff enter the order on the terminal, tablet, or Android phone.",
+      },
+      {
+        step: "Prepare & Update Stock",
+        desc: "The kitchen works the order while ingredient stock is updated.",
+      },
+      {
+        step: "Serve & Bill",
+        desc: "The table or takeaway order is closed and the sale is recorded.",
+      },
+      {
+        step: "Review the Day",
+        desc: "Sales, stock, bookings, and profit or loss are ready for the owner.",
+      },
     ],
   },
   {
@@ -781,10 +873,22 @@ export const PRODUCTS = [
       },
     ],
     workflow: [
-      { step: "Check the Calendar", desc: "Staff open the date calendar and see if the hall is free." },
-      { step: "Hold the Date", desc: "A requested date is held with the customer and event details." },
-      { step: "Confirm Booking", desc: "The hall confirms the booking once the date and terms are agreed." },
-      { step: "Prepare the Event", desc: "The confirmed booking stays on the calendar for the event day." },
+      {
+        step: "Check the Calendar",
+        desc: "Staff open the date calendar and see if the hall is free.",
+      },
+      {
+        step: "Hold the Date",
+        desc: "A requested date is held with the customer and event details.",
+      },
+      {
+        step: "Confirm Booking",
+        desc: "The hall confirms the booking once the date and terms are agreed.",
+      },
+      {
+        step: "Prepare the Event",
+        desc: "The confirmed booking stays on the calendar for the event day.",
+      },
     ],
   },
 ] as const;

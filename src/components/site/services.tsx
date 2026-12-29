@@ -40,31 +40,28 @@ function CodeVisual() {
 }
 
 function NeuralVisual() {
-  const cols = [
-    [30, 70, 110],
-    [15, 50, 90, 125],
-    [30, 70, 110],
-    [70],
-  ];
+  const cols = [[30, 70, 110], [15, 50, 90, 125], [30, 70, 110], [70]];
   const xs = [20, 80, 140, 190];
   return (
     <svg viewBox="0 0 210 140" className="h-36 w-full">
-      {cols.slice(0, -1).map((col, ci) =>
-        col.map((y) =>
-          (cols[ci + 1] ?? []).map((y2) => (
-            <line
-              key={`${ci}-${y}-${y2}`}
-              x1={xs[ci]}
-              y1={y}
-              x2={xs[ci + 1]}
-              y2={y2}
-              className="stroke-primary/40 [animation:dash-flow_2s_linear_infinite]"
-              strokeWidth="0.8"
-              strokeDasharray="3 5"
-            />
-          )),
-        ),
-      )}
+      {cols
+        .slice(0, -1)
+        .map((col, ci) =>
+          col.map((y) =>
+            (cols[ci + 1] ?? []).map((y2) => (
+              <line
+                key={`${ci}-${y}-${y2}`}
+                x1={xs[ci]}
+                y1={y}
+                x2={xs[ci + 1]}
+                y2={y2}
+                className="stroke-primary/40 [animation:dash-flow_2s_linear_infinite]"
+                strokeWidth="0.8"
+                strokeDasharray="3 5"
+              />
+            )),
+          ),
+        )}
       {cols.map((col, ci) =>
         col.map((y, i) => (
           <circle
@@ -72,7 +69,10 @@ function NeuralVisual() {
             cx={xs[ci]}
             cy={y}
             r={ci === 3 ? 7 : 4}
-            className={cn(ci === 3 ? "fill-primary-glow" : "fill-foreground", "[animation:pulse-soft_2.4s_ease-in-out_infinite]")}
+            className={cn(
+              ci === 3 ? "fill-primary-glow" : "fill-foreground",
+              "[animation:pulse-soft_2.4s_ease-in-out_infinite]",
+            )}
             style={{ animationDelay: `${(ci + i) * 0.25}s` }}
           />
         )),
@@ -111,7 +111,12 @@ function MobileVisual() {
             i === 1 ? "group-hover:-translate-y-2" : "group-hover:translate-y-1",
           )}
         >
-          <div className={cn("h-1/2 rounded-md", i === 1 ? "bg-linear-to-b from-primary to-primary-glow/40" : "bg-foreground/10")} />
+          <div
+            className={cn(
+              "h-1/2 rounded-md",
+              i === 1 ? "bg-linear-to-b from-primary to-primary-glow/40" : "bg-foreground/10",
+            )}
+          />
           <div className="mt-1.5 h-1 rounded-full bg-foreground/20" />
           <div className="mt-1 h-1 w-2/3 rounded-full bg-foreground/20" />
         </div>
@@ -129,7 +134,9 @@ function SaasVisual() {
           style={{ top: `${i * 22}px`, zIndex: 3 - i }}
           className={cn(
             "absolute inset-x-0 h-12 rounded-lg border border-border [transform:rotateX(58deg)_rotateZ(-8deg)] transition-all duration-500",
-            i === 0 ? "bg-linear-to-r from-primary to-primary-glow group-hover:-translate-y-3" : "bg-card",
+            i === 0
+              ? "bg-linear-to-r from-primary to-primary-glow group-hover:-translate-y-3"
+              : "bg-card",
             i === 2 && "group-hover:translate-y-3",
           )}
         />
@@ -138,7 +145,11 @@ function SaasVisual() {
   );
 }
 
-const SMALL_VISUAL = { web: <WebVisual />, mobile: <MobileVisual />, saas: <SaasVisual /> } as const;
+const SMALL_VISUAL = {
+  web: <WebVisual />,
+  mobile: <MobileVisual />,
+  saas: <SaasVisual />,
+} as const;
 
 export function Services() {
   const [custom, ai, ...rest] = FEATURED_SERVICES;
@@ -147,8 +158,14 @@ export function Services() {
       <div className="mx-auto max-w-[1600px] px-5 md:px-10">
         <div>
           <Eyebrow>Services</Eyebrow>
-          <Headline lines={["Engineering,", "end to end."]} className="text-metal mt-6 text-[clamp(1.85rem,8.4vw,2.35rem)] sm:mt-8 sm:text-[clamp(1.9rem,7vw,7.5rem)]" />
-          <p data-reveal className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:mt-8">
+          <Headline
+            lines={["Engineering,", "end to end."]}
+            className="text-metal mt-6 text-[clamp(1.85rem,8.4vw,2.35rem)] sm:mt-8 sm:text-[clamp(1.9rem,7vw,7.5rem)]"
+          />
+          <p
+            data-reveal
+            className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:mt-8"
+          >
             One team for custom software, websites, mobile apps, AI chatbots, and automation — from
             the first conversation to the system your staff use every day.
           </p>
@@ -183,12 +200,17 @@ export function Services() {
             </div>
           </Tilt>
           {rest.map((s, i) => (
-            <Tilt key={s.key} className="group flex flex-col rounded-3xl panel p-6 md:p-8 lg:col-span-2">
+            <Tilt
+              key={s.key}
+              className="group flex flex-col rounded-3xl panel p-6 md:p-8 lg:col-span-2"
+            >
               <div className="flex items-start justify-between">
                 <span className="eyebrow">0{i + 3}</span>
               </div>
               <div className="my-8">{SMALL_VISUAL[s.key]}</div>
-              <h3 className="font-display text-xl font-bold leading-tight [font-stretch:115%] md:text-2xl">{s.title}</h3>
+              <h3 className="font-display text-xl font-bold leading-tight [font-stretch:115%] md:text-2xl">
+                {s.title}
+              </h3>
               <p className="mt-3 text-base leading-relaxed text-muted-foreground">{s.text}</p>
               <div className="mt-6">
                 <Explore />
@@ -197,11 +219,19 @@ export function Services() {
           ))}
         </div>
 
-        <div data-stagger className="no-scrollbar mt-10 flex gap-3 overflow-x-auto pb-2 md:mt-20 md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:pb-0 xl:grid-cols-3">
+        <div
+          data-stagger
+          className="no-scrollbar mt-10 flex gap-3 overflow-x-auto pb-2 md:mt-20 md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:pb-0 xl:grid-cols-3"
+        >
           {AI_FEATURES.map((feature) => (
-            <div key={feature.title} className="w-[78vw] shrink-0 rounded-3xl panel p-5 md:w-auto md:p-6">
+            <div
+              key={feature.title}
+              className="w-[78vw] shrink-0 rounded-3xl panel p-5 md:w-auto md:p-6"
+            >
               <p className="eyebrow">AI feature</p>
-              <h3 className="font-display mt-4 text-xl font-bold [font-stretch:115%]">{feature.title}</h3>
+              <h3 className="font-display mt-4 text-xl font-bold [font-stretch:115%]">
+                {feature.title}
+              </h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{feature.text}</p>
             </div>
           ))}
@@ -214,12 +244,17 @@ export function Services() {
               to="/contact"
               className="group relative grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-4 overflow-hidden border-b border-border py-6 md:grid-cols-[5rem_minmax(0,1.2fr)_minmax(0,1fr)_auto] md:py-8"
             >
-              <span aria-hidden className="absolute inset-0 -z-10 origin-bottom scale-y-0 bg-linear-to-r from-primary/20 to-transparent transition-transform duration-500 group-hover:scale-y-100" />
+              <span
+                aria-hidden
+                className="absolute inset-0 -z-10 origin-bottom scale-y-0 bg-linear-to-r from-primary/20 to-transparent transition-transform duration-500 group-hover:scale-y-100"
+              />
               <span className="eyebrow">{String(i + 6).padStart(2, "0")}</span>
               <h3 className="font-display text-xl font-bold leading-tight [font-stretch:118%] transition-transform duration-500 group-hover:translate-x-3 md:text-4xl">
                 {s.title}
               </h3>
-              <p className="col-start-2 text-base leading-relaxed text-muted-foreground md:col-start-auto md:text-lg">{s.text}</p>
+              <p className="col-start-2 text-base leading-relaxed text-muted-foreground md:col-start-auto md:text-lg">
+                {s.text}
+              </p>
               <span className="col-start-3 row-start-1 grid size-11 md:row-start-auto place-items-center rounded-full border border-border text-silver transition-all duration-500 group-hover:rotate-[360deg] group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground md:col-start-auto md:size-14">
                 <s.icon className="size-5" />
               </span>

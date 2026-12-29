@@ -24,12 +24,13 @@ export function Intro() {
           <div data-reveal className="lg:col-span-7 lg:col-start-6">
             <p className="text-xl leading-snug text-silver md:text-3xl">
               OZE Technologies is a software studio in Islamabad. We build custom systems, industry
-              products, AI chatbots, and automation for teams that need software to handle daily work.
+              products, AI chatbots, and automation for teams that need software to handle daily
+              work.
             </p>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-              That includes gold laboratories, jewellery businesses, restaurants, and marriage halls,
-              as well as companies that need a website, mobile app, or internal system built around
-              their own process.
+              That includes gold laboratories, jewellery businesses, restaurants, and marriage
+              halls, as well as companies that need a website, mobile app, or internal system built
+              around their own process.
             </p>
           </div>
         </div>
@@ -56,13 +57,15 @@ export function TrustedCompanies() {
           className="text-metal mt-6 text-[2.1rem] sm:mt-8 sm:text-[clamp(1.7rem,5.4vw,5.6rem)]"
         />
         <p data-reveal className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground">
-          Laboratories, jewellers, and marriage halls use OZE software for daily testing, retail, and
-          hall booking.
+          Laboratories, jewellers, and marriage halls use OZE software for daily testing, retail,
+          and hall booking.
         </p>
         <ul data-stagger className="mt-8 grid grid-cols-2 gap-3 sm:mt-14 sm:gap-4 lg:grid-cols-5">
           {TRUSTED_COMPANIES.map((company) => (
             <li key={company.name} className="rounded-3xl panel p-4 sm:p-6">
-              <p className="font-display text-base font-bold leading-tight [font-stretch:115%] sm:text-xl">{company.name}</p>
+              <p className="font-display text-base font-bold leading-tight [font-stretch:115%] sm:text-xl">
+                {company.name}
+              </p>
               <p className="eyebrow mt-3 sm:mt-4">{company.sector}</p>
             </li>
           ))}
@@ -77,17 +80,31 @@ const CORE = { x: 50, y: 52 };
 export function Tech() {
   const [active, setActive] = useState<string | null>(null);
   return (
-    <section id="solutions" className="relative overflow-hidden border-t border-border bg-background py-16 md:py-40">
-      <div aria-hidden className="absolute inset-0 grid-lines [mask-image:radial-gradient(ellipse_at_center,#000,transparent_72%)]" />
+    <section
+      id="solutions"
+      className="relative overflow-hidden border-t border-border bg-background py-16 md:py-40"
+    >
+      <div
+        aria-hidden
+        className="absolute inset-0 grid-lines [mask-image:radial-gradient(ellipse_at_center,#000,transparent_72%)]"
+      />
       <div className="relative mx-auto max-w-[1600px] px-5 md:px-10">
         <div className="flex flex-col items-start gap-8 lg:items-center lg:text-center">
           <Eyebrow>Technology ecosystem</Eyebrow>
-          <Headline lines={["One connected", "engineering stack."]} className="text-metal text-[clamp(1.7rem,6vw,6rem)]" />
+          <Headline
+            lines={["One connected", "engineering stack."]}
+            className="text-metal text-[clamp(1.7rem,6vw,6rem)]"
+          />
         </div>
 
         {/* Desktop: clusters orbit the core, joined by live connections */}
         <div data-reveal className="relative mx-auto mt-20 hidden aspect-[16/9] max-w-6xl lg:block">
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
+          <svg
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            className="absolute inset-0 h-full w-full"
+            aria-hidden
+          >
             {TECH.map((c) => (
               <line
                 key={c.name}
@@ -138,7 +155,10 @@ export function Tech() {
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {c.items.map((t) => (
-                  <span key={t} className="rounded-full border border-border bg-background/60 px-2.5 py-1 text-xs text-silver">
+                  <span
+                    key={t}
+                    className="rounded-full border border-border bg-background/60 px-2.5 py-1 text-xs text-silver"
+                  >
                     {t}
                   </span>
                 ))}
@@ -148,14 +168,20 @@ export function Tech() {
         </div>
 
         {/* Smaller screens: the same clusters as a connected column */}
-        <div data-stagger className="relative mt-14 grid gap-3 border-l border-dashed border-primary/50 pl-5 sm:grid-cols-2 lg:hidden">
+        <div
+          data-stagger
+          className="relative mt-14 grid gap-3 border-l border-dashed border-primary/50 pl-5 sm:grid-cols-2 lg:hidden"
+        >
           {TECH.map((c) => (
             <div key={c.name} className="relative rounded-2xl border border-border bg-card p-4">
               <i className="absolute -left-[1.6rem] top-6 size-2 rounded-full bg-primary-glow sm:hidden" />
               <p className="eyebrow mb-3 text-foreground">{c.name}</p>
               <div className="flex flex-wrap gap-1.5">
                 {c.items.map((t) => (
-                  <span key={t} className="rounded-full border border-border bg-background/60 px-2.5 py-1 text-xs text-silver">
+                  <span
+                    key={t}
+                    className="rounded-full border border-border bg-background/60 px-2.5 py-1 text-xs text-silver"
+                  >
                     {t}
                   </span>
                 ))}
@@ -178,7 +204,10 @@ export function Industries() {
       <div className="mx-auto grid max-w-[1600px] gap-8 px-5 md:gap-12 md:px-10 2xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] 2xl:gap-20">
         <div className="2xl:sticky 2xl:top-32 2xl:self-start">
           <Eyebrow>Industries</Eyebrow>
-          <Headline lines={["Built for", "your sector."]} className="text-metal mt-8 text-[clamp(1.6rem,3.1vw,3.6rem)]" />
+          <Headline
+            lines={["Built for", "your sector."]}
+            className="text-metal mt-8 text-[clamp(1.6rem,3.1vw,3.6rem)]"
+          />
           <div data-reveal className="mt-10 rounded-3xl panel p-6 md:p-8" aria-live="polite">
             <div className="flex items-center justify-between">
               <span className="grid size-14 place-items-center rounded-2xl bg-linear-to-br from-primary to-primary-glow text-primary-foreground">
@@ -188,8 +217,13 @@ export function Industries() {
                 {String(index + 1).padStart(2, "0")} / {INDUSTRIES.length}
               </span>
             </div>
-            <div key={current.name} className="animate-in fade-in slide-in-from-bottom-2 duration-500">
-              <h3 className="font-display mt-8 text-2xl font-bold [font-stretch:115%]">{current.name}</h3>
+            <div
+              key={current.name}
+              className="animate-in fade-in slide-in-from-bottom-2 duration-500"
+            >
+              <h3 className="font-display mt-8 text-2xl font-bold [font-stretch:115%]">
+                {current.name}
+              </h3>
               <p className="mt-3 text-muted-foreground">{current.text}</p>
             </div>
           </div>
@@ -205,7 +239,9 @@ export function Industries() {
                 aria-pressed={i === index}
                 className="group flex w-full items-baseline gap-5 border-b border-border py-3 text-left md:py-4"
               >
-                <span className={cn("eyebrow transition-colors", i === index && "text-primary-glow")}>
+                <span
+                  className={cn("eyebrow transition-colors", i === index && "text-primary-glow")}
+                >
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span
@@ -255,7 +291,10 @@ export function Process() {
     <section className="relative border-t border-border bg-background py-16 md:py-40">
       <div className="mx-auto max-w-[1600px] px-5 md:px-10">
         <Eyebrow>Development process</Eyebrow>
-        <Headline lines={["Six steps.", "No guesswork."]} className="text-metal mt-8 text-[clamp(1.9rem,7vw,7.5rem)]" />
+        <Headline
+          lines={["Six steps.", "No guesswork."]}
+          className="text-metal mt-8 text-[clamp(1.9rem,7vw,7.5rem)]"
+        />
         <div ref={root} className="relative mt-16 md:mt-24">
           <div className="absolute bottom-0 left-[0.6rem] top-0 w-px bg-border lg:bottom-auto lg:left-0 lg:right-0 lg:top-[0.6rem] lg:h-px lg:w-auto">
             <span className="block h-full w-full origin-top bg-linear-to-b from-primary to-primary-glow [transform:scaleY(var(--p,0))] lg:origin-left lg:bg-linear-to-r lg:[transform:scaleX(var(--p,0))]" />
@@ -271,11 +310,23 @@ export function Process() {
                       on ? "border-primary-glow shadow-glow" : "border-border",
                     )}
                   >
-                    <i className={cn("size-2 rounded-full transition-all duration-500", on ? "scale-100 bg-primary-glow" : "scale-0 bg-foreground")} />
+                    <i
+                      className={cn(
+                        "size-2 rounded-full transition-all duration-500",
+                        on ? "scale-100 bg-primary-glow" : "scale-0 bg-foreground",
+                      )}
+                    />
                   </span>
-                  <div className={cn("transition-all duration-700", on ? "opacity-100" : "translate-y-3 opacity-30")}>
+                  <div
+                    className={cn(
+                      "transition-all duration-700",
+                      on ? "opacity-100" : "translate-y-3 opacity-30",
+                    )}
+                  >
                     <span className="font-mono text-sm text-primary-glow">{p.n}</span>
-                    <h3 className="font-display-x mt-2 text-2xl lg:text-xl 2xl:text-2xl">{p.title}</h3>
+                    <h3 className="font-display-x mt-2 text-2xl lg:text-xl 2xl:text-2xl">
+                      {p.title}
+                    </h3>
                     <p className="mt-3 text-sm text-muted-foreground">{p.text}</p>
                   </div>
                 </li>
@@ -290,8 +341,15 @@ export function Process() {
 
 export function Why() {
   return (
-    <section id="about" className="relative overflow-hidden border-t border-border bg-surface py-16 md:py-40">
-      <div aria-hidden data-parallax="20" className="pointer-events-none absolute -left-[10%] top-1/3 size-[50vmin] rounded-full bg-primary/15 blur-[130px]" />
+    <section
+      id="about"
+      className="relative overflow-hidden border-t border-border bg-surface py-16 md:py-40"
+    >
+      <div
+        aria-hidden
+        data-parallax="20"
+        className="pointer-events-none absolute -left-[10%] top-1/3 size-[50vmin] rounded-full bg-primary/15 blur-[130px]"
+      />
       <div className="relative mx-auto max-w-[1600px] px-5 md:px-10">
         <div>
           <Eyebrow>Why OZE Technologies</Eyebrow>
@@ -307,23 +365,44 @@ export function Why() {
             </div>
           </div>
         </div>
-        <div data-stagger className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 md:mt-20 lg:grid-cols-4">
+        <div
+          data-stagger
+          className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 md:mt-20 lg:grid-cols-4"
+        >
           {WHY.map((w, i) => (
             <div
               key={w.title}
               className={cn(
                 "group relative bg-surface p-6 transition-colors duration-500 hover:bg-card md:p-8",
-                i === 0 && "sm:col-span-2 lg:row-span-2 lg:flex lg:flex-col lg:justify-between lg:bg-linear-to-br lg:from-primary/25 lg:to-surface",
+                i === 0 &&
+                  "sm:col-span-2 lg:row-span-2 lg:flex lg:flex-col lg:justify-between lg:bg-linear-to-br lg:from-primary/25 lg:to-surface",
               )}
             >
-              <span className="font-mono text-sm text-primary-glow">{String(i + 1).padStart(2, "0")}</span>
+              <span className="font-mono text-sm text-primary-glow">
+                {String(i + 1).padStart(2, "0")}
+              </span>
               <div>
-                <h3 className={cn("font-display mt-10 font-bold leading-tight [font-stretch:115%]", i === 0 ? "text-3xl md:text-5xl" : "text-xl")}>
+                <h3
+                  className={cn(
+                    "font-display mt-10 font-bold leading-tight [font-stretch:115%]",
+                    i === 0 ? "text-3xl md:text-5xl" : "text-xl",
+                  )}
+                >
                   {w.title}
                 </h3>
-                <p className={cn("mt-3 text-muted-foreground", i === 0 ? "max-w-md text-base" : "text-sm")}>{w.text}</p>
+                <p
+                  className={cn(
+                    "mt-3 text-muted-foreground",
+                    i === 0 ? "max-w-md text-base" : "text-sm",
+                  )}
+                >
+                  {w.text}
+                </p>
               </div>
-              <span aria-hidden className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-linear-to-r from-primary to-primary-glow transition-transform duration-700 group-hover:scale-x-100" />
+              <span
+                aria-hidden
+                className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-linear-to-r from-primary to-primary-glow transition-transform duration-700 group-hover:scale-x-100"
+              />
             </div>
           ))}
         </div>

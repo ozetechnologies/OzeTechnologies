@@ -64,14 +64,20 @@ export function Showcase() {
             lines={["From ideas to", "digital reality."]}
             className="text-metal text-[clamp(1.7rem,5.8vw,6.5rem)]"
           />
-          <p data-reveal className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+          <p
+            data-reveal
+            className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg"
+          >
             Screens from the industry products we build for gold laboratories, jewellery shops,
             workshops, inventory teams, restaurants, and marriage halls.
           </p>
         </div>
 
         <div className="relative mt-16 [perspective:1600px] md:mt-24">
-          <div aria-hidden className="absolute inset-x-[10%] top-1/4 -z-0 h-1/2 rounded-full bg-primary/30 blur-[120px]" />
+          <div
+            aria-hidden
+            className="absolute inset-x-[10%] top-1/4 -z-0 h-1/2 rounded-full bg-primary/30 blur-[120px]"
+          />
           <div ref={stage} className="relative mx-auto max-w-6xl origin-bottom">
             <Tilt max={3} className="overflow-hidden rounded-xl">
               <Link to="/products/$slug" params={{ slug: featured.slug }} className="block">
@@ -85,8 +91,13 @@ export function Showcase() {
               </Link>
             </Tilt>
           </div>
-          <div data-reveal className="mx-auto mt-8 flex max-w-6xl flex-wrap items-baseline justify-between gap-3 border-t border-border pt-5 md:mt-10">
-            <h3 className="font-display text-xl font-bold [font-stretch:115%] md:text-2xl">{featured.name}</h3>
+          <div
+            data-reveal
+            className="mx-auto mt-8 flex max-w-6xl flex-wrap items-baseline justify-between gap-3 border-t border-border pt-5 md:mt-10"
+          >
+            <h3 className="font-display text-xl font-bold [font-stretch:115%] md:text-2xl">
+              {featured.name}
+            </h3>
             <p className="eyebrow">{featured.eyebrow}</p>
           </div>
         </div>
@@ -102,7 +113,10 @@ export function Showcase() {
               </p>
             </div>
             {rest.map((product, i) => (
-              <article key={product.slug} className="w-[84vw] shrink-0 snap-center sm:w-[520px] lg:w-[620px]">
+              <article
+                key={product.slug}
+                className="w-[84vw] shrink-0 snap-center sm:w-[520px] lg:w-[620px]"
+              >
                 <Tilt max={5} className="overflow-hidden rounded-2xl panel">
                   <Link to="/products/$slug" params={{ slug: product.slug }} className="block">
                     <img
@@ -117,8 +131,12 @@ export function Showcase() {
                 </Tilt>
                 <div className="mt-5 flex items-start justify-between gap-4">
                   <div className="min-w-0">
-                    <h3 className="font-display text-lg font-bold [font-stretch:115%] md:text-xl">{product.name}</h3>
-                    <p className="mt-1.5 text-base leading-relaxed text-muted-foreground">{product.summary}</p>
+                    <h3 className="font-display text-lg font-bold [font-stretch:115%] md:text-xl">
+                      {product.name}
+                    </h3>
+                    <p className="mt-1.5 text-base leading-relaxed text-muted-foreground">
+                      {product.summary}
+                    </p>
                   </div>
                   <span className="eyebrow shrink-0">0{i + 2}</span>
                 </div>
@@ -127,7 +145,10 @@ export function Showcase() {
           </div>
         </div>
         <div className="mx-5 mb-10 hidden h-px bg-border md:mx-10 lg:mt-12 lg:block">
-          <span ref={fill} className="block h-full origin-left scale-x-0 bg-linear-to-r from-primary to-primary-glow" />
+          <span
+            ref={fill}
+            className="block h-full origin-left scale-x-0 bg-linear-to-r from-primary to-primary-glow"
+          />
         </div>
       </div>
     </section>

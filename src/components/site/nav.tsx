@@ -11,7 +11,8 @@ import { Logo, MagneticLink } from "./primitives";
 function isActive(pathname: string, to: string) {
   if (to === "/") return pathname === "/";
   if (to === "/products") return pathname === "/products" || pathname.startsWith("/products/");
-  if (to === "/about") return pathname === "/about" || pathname === "/our-history" || pathname === "/blogs";
+  if (to === "/about")
+    return pathname === "/about" || pathname === "/our-history" || pathname === "/blogs";
   return pathname === to || pathname.startsWith(`${to}/`);
 }
 
@@ -96,7 +97,11 @@ export function Nav() {
             >
               Start
             </Link>
-            <MagneticLink to="/contact" className="hidden sm:inline-flex" onNavigate={() => setOpen(false)}>
+            <MagneticLink
+              to="/contact"
+              className="hidden sm:inline-flex"
+              onNavigate={() => setOpen(false)}
+            >
               Start a project
             </MagneticLink>
             <button

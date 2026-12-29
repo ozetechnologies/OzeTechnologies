@@ -5,7 +5,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { COMPANY, COUNTRIES, PROJECT_TYPES } from "./data";
-import { ctaArrowClass, ctaClass, Eyebrow, Headline } from "./primitives";
+import { ctaArrowClass, ctaClass } from "./cta";
+import { Eyebrow, Headline } from "./primitives";
 
 const fieldClass =
   "h-12 rounded-xl border-input bg-background/60 px-4 text-base text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-2 focus-visible:ring-ring md:text-base";
@@ -85,9 +86,19 @@ export function Contact({
   };
 
   return (
-    <section id="contact" className="relative overflow-hidden border-t border-border bg-background py-16 md:py-40">
-      <div aria-hidden className="absolute inset-0 grid-lines [mask-image:radial-gradient(ellipse_at_20%_30%,#000,transparent_65%)]" />
-      <div aria-hidden data-parallax="18" className="pointer-events-none absolute -right-[10%] bottom-0 size-[70vmin] rounded-full bg-primary/25 blur-[150px]" />
+    <section
+      id="contact"
+      className="relative overflow-hidden border-t border-border bg-background py-16 md:py-40"
+    >
+      <div
+        aria-hidden
+        className="absolute inset-0 grid-lines [mask-image:radial-gradient(ellipse_at_20%_30%,#000,transparent_65%)]"
+      />
+      <div
+        aria-hidden
+        data-parallax="18"
+        className="pointer-events-none absolute -right-[10%] bottom-0 size-[70vmin] rounded-full bg-primary/25 blur-[150px]"
+      />
       <div className="relative mx-auto grid max-w-[1600px] gap-14 px-5 md:px-10 2xl:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] 2xl:gap-20">
         <div>
           <Eyebrow>Start a project</Eyebrow>
@@ -120,7 +131,12 @@ export function Contact({
               </p>
               <p>
                 <span className="eyebrow mb-1 block">WhatsApp</span>
-                <a href={COMPANY.whatsappHref} className="text-foreground" target="_blank" rel="noreferrer">
+                <a
+                  href={COMPANY.whatsappHref}
+                  className="text-foreground"
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   Message the studio
                 </a>
               </p>
@@ -139,14 +155,21 @@ export function Contact({
         <div data-reveal className="rounded-3xl panel p-6 md:p-9">
           <form onSubmit={onSubmit} noValidate className="grid gap-5">
             <p className="text-sm text-muted-foreground">
-              This form opens your email client addressed to {COMPANY.email}, with your details filled in.
+              This form opens your email client addressed to {COMPANY.email}, with your details
+              filled in.
             </p>
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <Label htmlFor="fullName" className="eyebrow mb-2 block">
                   Full name
                 </Label>
-                <Input id="fullName" name="fullName" autoComplete="name" maxLength={100} className={fieldClass} />
+                <Input
+                  id="fullName"
+                  name="fullName"
+                  autoComplete="name"
+                  maxLength={100}
+                  className={fieldClass}
+                />
                 {err("fullName")}
               </div>
               <div>
@@ -169,7 +192,14 @@ export function Contact({
                 <Label htmlFor="phoneNumber" className="eyebrow mb-2 block">
                   Phone
                 </Label>
-                <Input id="phoneNumber" name="phoneNumber" type="tel" autoComplete="tel" maxLength={40} className={fieldClass} />
+                <Input
+                  id="phoneNumber"
+                  name="phoneNumber"
+                  type="tel"
+                  autoComplete="tel"
+                  maxLength={40}
+                  className={fieldClass}
+                />
                 {err("phoneNumber")}
               </div>
               <div>
@@ -226,7 +256,13 @@ export function Contact({
               <Label htmlFor="message" className="eyebrow mb-2 block">
                 Project details
               </Label>
-              <Textarea id="message" name="message" rows={5} maxLength={3000} className={cn(fieldClass, "h-auto py-3")} />
+              <Textarea
+                id="message"
+                name="message"
+                rows={5}
+                maxLength={3000}
+                className={cn(fieldClass, "h-auto py-3")}
+              />
               {err("message")}
             </div>
             <button type="submit" className={cn(ctaClass.primary, "mt-2 justify-self-start")}>
@@ -236,7 +272,13 @@ export function Contact({
               </span>
             </button>
             {status ? (
-              <p role="status" className={cn("text-sm", Object.keys(errors).length ? "text-destructive" : "text-muted-foreground")}>
+              <p
+                role="status"
+                className={cn(
+                  "text-sm",
+                  Object.keys(errors).length ? "text-destructive" : "text-muted-foreground",
+                )}
+              >
                 {status}
               </p>
             ) : null}

@@ -23,7 +23,8 @@ export function Footer() {
               <Logo />
             </Link>
             <p className="mt-5 max-w-xs text-sm text-muted-foreground">
-              Custom software, industry products, AI chatbots, and automation for businesses that need reliable daily systems.
+              Custom software, industry products, AI chatbots, and automation for businesses that
+              need reliable daily systems.
             </p>
             <p className="mt-5 text-sm text-muted-foreground">{COMPANY.address}</p>
             <p className="mt-1 text-sm text-muted-foreground">{COMPANY.hours}</p>
@@ -86,7 +87,9 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-16 flex flex-col justify-between gap-3 border-t border-border py-6 sm:flex-row">
-          <p className="eyebrow">© {new Date().getFullYear()} OZE Technologies. All rights reserved.</p>
+          <p className="eyebrow">
+            © {new Date().getFullYear()} OZE Technologies. All rights reserved.
+          </p>
           <Link to="/" onClick={goHome} className="eyebrow text-foreground">
             Back to top ↑
           </Link>

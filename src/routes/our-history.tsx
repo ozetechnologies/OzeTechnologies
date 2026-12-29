@@ -21,9 +21,9 @@ function HistoryPage() {
       >
         {expanded ? (
           <p className="mt-6 max-w-2xl text-muted-foreground">
-            Along the way we learned that reliability matters more than speed alone — clients do not just want
-            software delivered, they want it to still be running cleanly a year later. That is why every
-            engagement includes support well past launch day.
+            Along the way we learned that reliability matters more than speed alone — clients do not
+            just want software delivered, they want it to still be running cleanly a year later.
+            That is why every engagement includes support well past launch day.
           </p>
         ) : null}
         <button

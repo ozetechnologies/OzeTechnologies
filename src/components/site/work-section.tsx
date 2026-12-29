@@ -14,8 +14,8 @@ export function WorkSection({ compact = false }: { compact?: boolean }) {
             className="text-metal mt-8 text-[clamp(1.9rem,6.4vw,6.5rem)]"
           />
           <p data-reveal className="mt-8 max-w-xl text-base leading-relaxed text-muted-foreground">
-            Selected web, commerce, and application work from the studio, shown alongside the industry
-            products we ship.
+            Selected web, commerce, and application work from the studio, shown alongside the
+            industry products we ship.
           </p>
         </div>
         <div data-stagger className="mt-14 grid gap-5 md:mt-20 md:grid-cols-2">
@@ -29,11 +29,16 @@ export function WorkSection({ compact = false }: { compact?: boolean }) {
               />
               <div className="p-6 md:p-8">
                 <p className="eyebrow">{project.tag}</p>
-                <h3 className="font-display mt-3 text-2xl font-bold [font-stretch:115%]">{project.title}</h3>
+                <h3 className="font-display mt-3 text-2xl font-bold [font-stretch:115%]">
+                  {project.title}
+                </h3>
                 <p className="mt-3 text-sm text-muted-foreground">{project.desc}</p>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
-                    <span key={tag} className="rounded-full border border-border px-3 py-1 font-mono text-[0.65rem] text-silver">
+                    <span
+                      key={tag}
+                      className="rounded-full border border-border px-3 py-1 font-mono text-[0.65rem] text-silver"
+                    >
                       {tag}
                     </span>
                   ))}

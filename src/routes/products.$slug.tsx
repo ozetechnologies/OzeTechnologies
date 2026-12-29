@@ -34,11 +34,16 @@ function ProductPage() {
       <section className="relative border-b border-border bg-background py-20 md:py-28">
         <div className="mx-auto max-w-[1600px] px-5 md:px-10">
           <Eyebrow>Capabilities</Eyebrow>
-          <Headline lines={["Built for", "daily operations."]} className="text-metal mt-8 text-[clamp(1.9rem,5vw,4.8rem)]" />
+          <Headline
+            lines={["Built for", "daily operations."]}
+            className="text-metal mt-8 text-[clamp(1.9rem,5vw,4.8rem)]"
+          />
           <div data-stagger className="mt-14 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {product.features.map((feature) => (
               <Tilt key={feature.title} className="rounded-3xl panel p-6 md:p-8">
-                <h2 className="font-display text-xl font-bold [font-stretch:115%]">{feature.title}</h2>
+                <h2 className="font-display text-xl font-bold [font-stretch:115%]">
+                  {feature.title}
+                </h2>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{feature.desc}</p>
               </Tilt>
             ))}
@@ -49,12 +54,19 @@ function ProductPage() {
       <section className="relative bg-surface py-20 md:py-28">
         <div className="mx-auto max-w-[1600px] px-5 md:px-10">
           <Eyebrow>Workflow</Eyebrow>
-          <Headline lines={["A clear", "daily flow."]} className="text-metal mt-8 text-[clamp(1.9rem,5vw,4.8rem)]" />
+          <Headline
+            lines={["A clear", "daily flow."]}
+            className="text-metal mt-8 text-[clamp(1.9rem,5vw,4.8rem)]"
+          />
           <ol data-stagger className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {product.workflow.map((item, i) => (
               <li key={item.step} className="rounded-3xl panel p-6">
-                <span className="font-mono text-sm text-primary-glow">{String(i + 1).padStart(2, "0")}</span>
-                <h2 className="font-display mt-4 text-xl font-bold [font-stretch:115%]">{item.step}</h2>
+                <span className="font-mono text-sm text-primary-glow">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h2 className="font-display mt-4 text-xl font-bold [font-stretch:115%]">
+                  {item.step}
+                </h2>
                 <p className="mt-3 text-sm text-muted-foreground">{item.desc}</p>
               </li>
             ))}

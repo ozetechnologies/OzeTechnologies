@@ -24,9 +24,16 @@ export function PageHero({
       />
       <div className="relative mx-auto max-w-[1600px] px-5 md:px-10">
         <Eyebrow>{eyebrow}</Eyebrow>
-        <Headline as="h1" lines={lines} className="text-metal mt-6 text-[clamp(1.8rem,8vw,2.35rem)] sm:mt-8 sm:text-[clamp(2.1rem,6.4vw,6.4rem)]" />
+        <Headline
+          as="h1"
+          lines={lines}
+          className="text-metal mt-6 text-[clamp(1.8rem,8vw,2.35rem)] sm:mt-8 sm:text-[clamp(2.1rem,6.4vw,6.4rem)]"
+        />
         {text ? (
-          <p data-reveal className="mt-5 max-w-2xl text-base leading-relaxed text-silver sm:mt-8 sm:text-lg md:text-xl">
+          <p
+            data-reveal
+            className="mt-5 max-w-2xl text-base leading-relaxed text-silver sm:mt-8 sm:text-lg md:text-xl"
+          >
             {text}
           </p>
         ) : null}
