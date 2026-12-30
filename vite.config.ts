@@ -18,6 +18,9 @@ const loadedEnv = loadEnv(
 for (const [name, value] of Object.entries(loadedEnv)) {
   process.env[name] = value;
 }
+for (const name of ["OPENROUTER_ENABLED", "GROQ_ENABLED", "GEMINI_ENABLED", "CLOUDFLARE_ENABLED"]) {
+  if (!(name in loadedEnv)) delete process.env[name];
+}
 
 export default defineConfig({
   tanstackStart: {

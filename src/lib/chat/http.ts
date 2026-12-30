@@ -8,6 +8,13 @@ import {
 } from "./config";
 import { getCacheSnapshot, invalidateCache } from "./cache";
 import { getIngestStatus, ingestSiteKnowledge } from "./ingest";
+import {
+  clearTraining,
+  deleteTraining,
+  ensureTrainingLoaded,
+  getTrainingSnapshot,
+  saveAdminTraining,
+} from "./training";
 import { getProviderHealth } from "./llm/health";
 import { chatMetrics } from "./metrics";
 import { answerQuestion } from "./rag";
@@ -95,6 +102,7 @@ export async function handleAdminRequest(request: Request) {
   }
 
   if (request.method === "GET") {
+    await ensureTrainingLoaded();
     return Response.json({
       ingest: getIngestStatus(),
       providers: getProviderConfigs().map((provider) => ({
@@ -105,6 +113,7 @@ export async function handleAdminRequest(request: Request) {
       })),
       health: getProviderHealth(),
       cache: getCacheSnapshot(),
+      training: getTrainingSnapshot(),
       metrics: {
         requests: chatMetrics.requests,
         failures: chatMetrics.failures,
@@ -125,6 +134,10 @@ export async function handleAdminRequest(request: Request) {
     action?: string;
     crawlOrigin?: string;
     overrides?: Parameters<typeof setOverrides>[0];
+    id?: string;
+    question?: string;
+    answer?: string;
+    variants?: string[];
   } | null;
 
   if (body?.action === "reindex") {
@@ -142,6 +155,32 @@ export async function handleAdminRequest(request: Request) {
 
   if (body?.action === "invalidate-cache") {
     invalidateCache();
+    return Response.json({ ok: true });
+  }
+
+  if (body?.action === "train-save") {
+    try {
+      const entry = await saveAdminTraining({
+        question: body.question ?? "",
+        answer: body.answer ?? "",
+        variants: body.variants,
+      });
+      return Response.json({ ok: true, entry });
+    } catch (error) {
+      return Response.json(
+        { error: error instanceof Error ? error.message : "Unable to save training." },
+        { status: 400 },
+      );
+    }
+  }
+
+  if (body?.action === "train-delete" && body.id) {
+    const removed = await deleteTraining(body.id);
+    return Response.json({ ok: removed });
+  }
+
+  if (body?.action === "train-clear") {
+    await clearTraining();
     return Response.json({ ok: true });
   }
 

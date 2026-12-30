@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-let localEnvLoaded = false;
+const loadedFromFile = new Set<string>();
 
 function assignEnv(name: string, value: string, overwrite = false) {
   if (!value) return;
@@ -18,11 +18,10 @@ export function applyEnvBindings(bindings: unknown) {
 }
 
 export function loadLocalEnvFile() {
-  if (localEnvLoaded) return;
-  localEnvLoaded = true;
   const file = resolve(process.cwd(), ".env");
   if (!existsSync(file)) return;
   const text = readFileSync(file, "utf8");
+  const nextKeys = new Set<string>();
   for (const rawLine of text.split(/\r?\n/)) {
     const line = rawLine.trim();
     if (!line || line.startsWith("#")) continue;
@@ -36,7 +35,22 @@ export function loadLocalEnvFile() {
     ) {
       value = value.slice(1, -1);
     }
+    nextKeys.add(name);
     assignEnv(name, value, true);
+  }
+  for (const name of loadedFromFile) {
+    if (!nextKeys.has(name)) delete process.env[name];
+  }
+  loadedFromFile.clear();
+  for (const name of nextKeys) loadedFromFile.add(name);
+
+  for (const name of [
+    "OPENROUTER_ENABLED",
+    "GROQ_ENABLED",
+    "GEMINI_ENABLED",
+    "CLOUDFLARE_ENABLED",
+  ]) {
+    if (!nextKeys.has(name)) delete process.env[name];
   }
 }
 

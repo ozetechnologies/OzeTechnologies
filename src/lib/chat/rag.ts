@@ -2,9 +2,21 @@ import { lookupCache, storeCache } from "./cache";
 import { ensureKnowledge } from "./ingest";
 import { streamWithFailover, type FailoverHooks } from "./llm/router";
 import { chatMetrics, recordChatEvent } from "./metrics";
-import { isContextDependent, looksLikeInjection } from "./normalize";
-import { buildSystemPrompt, buildUserPrompt, composeGroundedAnswer } from "./prompt";
+import {
+  isContextDependent,
+  isGreeting,
+  isOffTopicQuestion,
+  isThanks,
+  looksLikeInjection,
+} from "./normalize";
+import {
+  buildSystemPrompt,
+  buildUserPrompt,
+  composeGroundedAnswer,
+  OFF_TOPIC_REPLY,
+} from "./prompt";
 import { retrieveKnowledge } from "./retrieve";
+import { ensureTrainingLoaded, lookupTraining, recordTraining } from "./training";
 import type { ChatMessage, StreamEvent } from "./types";
 
 function sourcesFrom(chunks: { title: string; url: string }[]) {
@@ -33,6 +45,7 @@ export async function* answerQuestion(
   const started = Date.now();
   chatMetrics.requests += 1;
   const index = await ensureKnowledge();
+  await ensureTrainingLoaded();
   const cached = lookupCache(question, index.version, history.length);
   if (cached) {
     chatMetrics.cacheHits += 1;
@@ -47,6 +60,39 @@ export async function* answerQuestion(
       cached: true,
       latencyMs: Date.now() - started,
       timeToFirstTokenMs: Date.now() - started,
+    };
+    return;
+  }
+
+  if (isGreeting(question) || isThanks(question) || isOffTopicQuestion(question, history)) {
+    const reply = isGreeting(question)
+      ? "Hi, I'm with OZE Technologies. I can help with software, a product suggestion, a demo, or how to reach the team. What do you need?"
+      : isThanks(question)
+        ? "You're welcome. If you want a software suggestion, a demo, or a way to reach the team, just say so."
+        : OFF_TOPIC_REPLY;
+    yield { type: "meta", sources: [], cached: false };
+    for await (const token of emitText(reply)) {
+      yield { type: "token", text: token };
+    }
+    storeCache({
+      question,
+      answer: reply,
+      sources: [],
+      knowledgeVersion: index.version,
+      historyLength: history.length,
+    });
+    const latencyMs = Date.now() - started;
+    chatMetrics.lastProvider = "guard";
+    chatMetrics.lastModel = "policy";
+    chatMetrics.lastLatencyMs = latencyMs;
+    chatMetrics.lastTimeToFirstTokenMs = latencyMs;
+    yield {
+      type: "done",
+      provider: "guard",
+      model: "policy",
+      cached: false,
+      latencyMs,
+      timeToFirstTokenMs: latencyMs,
     };
     return;
   }
@@ -109,9 +155,13 @@ export async function* answerQuestion(
       chatMetrics.failures += 1;
       return;
     }
-    const fallback = composeGroundedAnswer(question, chunks, history);
-    provider = "knowledge";
-    model = "grounded-fallback";
+    const trained = await lookupTraining(question, history.length);
+    const fallback = trained?.answer ?? composeGroundedAnswer(question, chunks, history);
+    provider = trained ? "training" : "knowledge";
+    model = trained ? "stored-answer" : "grounded-fallback";
+    if (trained?.sources.length) {
+      sources.splice(0, sources.length, ...trained.sources);
+    }
     for await (const token of emitText(fallback)) {
       if (firstTokenAt == null) firstTokenAt = Date.now();
       answer += token;
@@ -119,7 +169,21 @@ export async function* answerQuestion(
     }
     recordChatEvent({
       kind: "fallback",
-      reason: error instanceof Error ? error.message : "providers-unavailable",
+      reason: trained
+        ? "training-memory"
+        : error instanceof Error
+          ? error.message
+          : "providers-unavailable",
+    });
+  }
+
+  if (provider !== "knowledge" && provider !== "training" && provider !== "guard") {
+    await recordTraining({
+      question,
+      answer,
+      sources,
+      uncovered: chunks.length === 0,
+      historyLength: history.length,
     });
   }
 

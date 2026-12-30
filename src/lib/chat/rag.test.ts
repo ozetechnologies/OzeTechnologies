@@ -6,11 +6,13 @@ import { answerQuestion } from "./rag";
 import { setOverrides } from "./config";
 import { streamWithFailover } from "./llm/router";
 import { ProviderError } from "./llm/errors";
+import { resetTrainingForTests, saveAdminTraining } from "./training";
 import type { ChatMessage, StreamEvent } from "./types";
+import type { FailoverHooks } from "./llm/router";
 
-async function collect(question: string, history: ChatMessage[] = []) {
+async function collect(question: string, history: ChatMessage[] = [], hooks: FailoverHooks = {}) {
   const events: StreamEvent[] = [];
-  for await (const event of answerQuestion(question, history)) events.push(event);
+  for await (const event of answerQuestion(question, history, hooks)) events.push(event);
   return events;
 }
 
@@ -24,6 +26,7 @@ function textOf(events: StreamEvent[]) {
 describe("OZE chat knowledge", () => {
   beforeEach(async () => {
     invalidateCache();
+    resetTrainingForTests();
     setOverrides({
       providers: {
         openrouter: { enabled: false },
@@ -91,9 +94,79 @@ describe("OZE chat knowledge", () => {
   });
 
   it("does not invent facts for unrelated questions", async () => {
-    const answer = textOf(await collect("What is the weather on Mars tomorrow?"));
+    const events = await collect("What is the weather on Mars tomorrow?");
+    const answer = textOf(events);
+    const done = events.find((event) => event.type === "done");
+    expect(answer.toLowerCase()).toMatch(/sorry/);
+    expect(answer.toLowerCase()).toMatch(/software/);
     expect(answer.toLowerCase()).not.toMatch(/sunny|forecast|degrees|restaurant|jewelry/);
-    expect(answer.toLowerCase()).toMatch(/not sure|help with our software|reach the team/);
+    expect(done && done.type === "done" ? done.provider : "").toBe("guard");
+  });
+
+  it("apologizes for personal questions without using a model", async () => {
+    const events = await collect("Can you give me advice about my love life?");
+    const answer = textOf(events);
+    const done = events.find((event) => event.type === "done");
+    expect(answer.toLowerCase()).toMatch(/sorry/);
+    expect(answer.toLowerCase()).toMatch(/software/);
+    expect(done && done.type === "done" ? done.provider : "").toBe("guard");
+  });
+
+  it("still answers software suggestions and advice", async () => {
+    const answer = textOf(await collect("Can you suggest software for a school?"));
+    expect(answer.toLowerCase()).not.toMatch(/sorry, i can't help/);
+    expect(answer.toLowerCase()).toMatch(/software|school|custom|demo/);
+  });
+
+  it("reuses a trained answer for a rewritten question when every model is down", async () => {
+    await saveAdminTraining({
+      question: "Can you suggest software for a school?",
+      variants: ["What software would you recommend for a school?"],
+      answer:
+        "For a school, start with admissions, attendance, fees, and parent updates in one system. If the workflow is unusual, we can build a custom school portal and walk you through a demo.",
+    });
+    invalidateCache();
+    const events = await collect("What software would you recommend for a school?");
+    const answer = textOf(events);
+    const done = events.find((event) => event.type === "done");
+    expect(answer).toContain("admissions, attendance, fees");
+    expect(done && done.type === "done" ? done.provider : "").toBe("training");
+  });
+
+  it("learns a live answer and later reuses it for another phrasing", async () => {
+    setOverrides({
+      allowPaidModels: true,
+      providers: {
+        openrouter: { enabled: true, priority: 1, model: "test-a" },
+        groq: { enabled: false },
+        gemini: { enabled: false },
+        cloudflare: { enabled: false },
+      },
+    });
+    const learned =
+      "Yes, we can help a clinic with appointments, patient records, and billing in one system. Tell me which part of the day is hardest to manage.";
+    await collect("Can you suggest software for a clinic?", [], {
+      streamFromProvider: async () => {
+        async function* ok() {
+          yield learned;
+        }
+        return ok();
+      },
+    });
+    setOverrides({
+      providers: {
+        openrouter: { enabled: false },
+        groq: { enabled: false },
+        gemini: { enabled: false },
+        cloudflare: { enabled: false },
+      },
+    });
+    invalidateCache();
+    const events = await collect("What software should a clinic use?");
+    const answer = textOf(events);
+    const done = events.find((event) => event.type === "done");
+    expect(answer).toContain("appointments, patient records, and billing");
+    expect(done && done.type === "done" ? done.provider : "").toBe("training");
   });
 
   it("keeps contact and product answers on the matching pages", async () => {
@@ -147,6 +220,11 @@ describe("OZE chat knowledge", () => {
 });
 
 describe("provider failover", () => {
+  beforeEach(() => {
+    invalidateCache();
+    resetTrainingForTests();
+  });
+
   it("falls back when the first provider fails before streaming", async () => {
     setOverrides({
       allowPaidModels: true,

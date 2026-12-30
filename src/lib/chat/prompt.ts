@@ -1,6 +1,14 @@
 import type { ChatMessage, RetrievedChunk } from "./types";
 import { COMPANY, PRODUCTS } from "@/components/site/data";
-import { isAssistantIdentity, isCompanyIdentity } from "./normalize";
+import {
+  isAssistantIdentity,
+  isCompanyIdentity,
+  isOffTopicQuestion,
+  isSoftwareAdvice,
+} from "./normalize";
+
+export const OFF_TOPIC_REPLY =
+  "Sorry, I can't help with that. I can help with software, a product suggestion, a demo, or how to reach the team. What would you like to build?";
 
 type Product = (typeof PRODUCTS)[number];
 
@@ -34,8 +42,10 @@ export function buildSystemPrompt() {
     "If a visitor asks about the company, describe OZE Technologies in plain language.",
     "If they need something we already built, say yes, we can do that, name the product, share a few real details, and offer a demo.",
     "If they need custom software, say we can build it and ask one useful follow-up question.",
+    "If they ask for a suggestion or advice, help with software of any kind: recommend a practical approach, say whether a ready product fits or a custom build is better, and ask one useful follow-up.",
+    "If they ask a personal, lifestyle, or unrelated question, apologize briefly and invite a software question. Do not answer the unrelated question.",
     "Keep replies short, usually two or three short paragraphs, then a natural next step or question.",
-    "Answer only from the supplied website knowledge. If the knowledge does not contain the answer, say you are not sure and offer to connect them with the team.",
+    "Answer from the supplied website knowledge when it applies. If they ask for software advice that the knowledge does not cover, still give practical software guidance without inventing prices, clients, or guarantees.",
     "Never invent services, prices, clients, guarantees, timelines, or projects.",
     "Trusted company names may be mentioned only when they appear in the knowledge.",
     "Do not present concept or sample interfaces as completed client work.",
@@ -151,6 +161,8 @@ export function composeGroundedAnswer(
   chunks: RetrievedChunk[],
   history: ChatMessage[] = [],
 ) {
+  if (isOffTopicQuestion(question, history)) return OFF_TOPIC_REPLY;
+
   if (isAssistantIdentity(question)) {
     return [
       "Hi, I'm with OZE Technologies. I can help you find the right product, talk through a custom build, or set up a demo with the team.",
@@ -176,6 +188,16 @@ export function composeGroundedAnswer(
 
   const askedProduct = productFromQuestion(question);
   if (askedProduct) return productAnswer(askedProduct, question);
+
+  if (
+    isSoftwareAdvice(question) ||
+    /software|app|system|website|suggest|advice|recommend/i.test(question)
+  ) {
+    return [
+      "Yes, we can advise on that. We build custom software and ready systems for laboratories, jewellery shops, restaurants, marriage halls, and growing companies.",
+      "Tell me the workflow you want to improve, and I'll suggest a practical software approach or the closest fit. If you have time, we can also walk you through a demo.",
+    ].join(" ");
+  }
 
   const previousProduct = historyProduct(history);
   if (previousProduct?.slug === "restaurant-management-software") {

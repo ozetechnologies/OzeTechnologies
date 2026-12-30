@@ -13,7 +13,12 @@ The assistant is a TanStack Start server feature. The browser never receives pro
 - If a provider is down, misconfigured, or returns an error before the first token, the next provider is tried.
 - If every free provider is unavailable, the assistant uses a suitable cached answer or a grounded reply from retrieved website text, including restaurant, services, and contact answers.
 - Replies should sound like a person from the studio: confirm what we can do, share real product details, and offer a demo or a next step.
-- Knowledge and cache stay in memory unless Lovable creates the optional `chat_knowledge_meta` table.
+- Personal, lifestyle, and other unrelated questions get a short apology and do not call a model.
+- Software suggestions and advice still go through the assistant, including software that is not one of the listed industry products.
+- Useful questions that are missing from the website, including rewritten versions of the same question, are stored as training examples after a live model answers them.
+- If every model is down later, the assistant reuses a matching trained answer before falling back to website text.
+- Admins can add, review, or delete trained questions from `/admin/chat`.
+- Knowledge and cache stay in memory unless Lovable creates the optional `chat_knowledge_meta` table. Training examples are kept in memory and in `.data/chat-training.json` when the host can write files.
 
 Lovable manages database migrations in this project. Do not add `supabase/migrations` or edit `drizzle/` by hand. If you want persistence across deploys, ask Lovable to create:
 
@@ -35,7 +40,7 @@ Until that table exists, the assistant rebuilds knowledge from the site content 
 3. Set `CHAT_ADMIN_TOKEN` for the admin console.
 4. Restart `npm run dev`.
 5. Open the site and use the chat button.
-6. Open `/admin/chat` to re-index, crawl, or change provider settings.
+6. Open `/admin/chat` to re-index, crawl, train common questions, or change provider settings.
 
 ## Environment variables
 
@@ -85,7 +90,7 @@ The site already builds with Vite and Nitro. After deploy:
 3. Ask the live assistant a contact question and confirm the streamed answer.
 4. Protect `/admin/chat` with a strong `CHAT_ADMIN_TOKEN`.
 
-In-memory knowledge and cache reset when the server process restarts. Ask Lovable for the optional persistence table if you need the index to survive restarts.
+In-memory knowledge and cache reset when the server process restarts. Ask Lovable for the optional persistence table if you need the index to survive restarts. Trained questions are written to `.data/chat-training.json` when the host allows file writes, and they are loaded again on the next start.
 
 ## Troubleshooting
 
@@ -94,5 +99,6 @@ In-memory knowledge and cache reset when the server process restarts. Ask Lovabl
 - Admin returns 401: the bearer token does not match.
 - Answers ignore new copy: re-index from `/admin/chat`.
 - A provider is skipped: it is cooling down after repeated failures, or its key is missing.
-- Answers stay on website text only: no free provider key is configured, or every provider failed.
+- Answers stay on website text only: no free provider key is configured, or every provider failed and no trained answer matched.
+- A rewritten question did not reuse a trained answer: add the extra phrasing in the training session on `/admin/chat`.
 - Crawl fails locally: set `CHAT_SITE_URL` to the running origin, usually `http://localhost:8080`.
