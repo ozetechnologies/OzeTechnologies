@@ -5,14 +5,13 @@ import {
   ABOUT_STORY,
   COMPANY,
   PAGE_META,
-  PRODUCTS,
   TEAM,
   VALUES,
   pageHead,
 } from "@/components/site/data";
 import { PageHero } from "@/components/site/page-hero";
 import { Eyebrow, Headline, MagneticLink, Tilt } from "@/components/site/primitives";
-import { Process } from "@/components/site/sections";
+import { GrowthTimeline, Process } from "@/components/site/sections";
 
 export const Route = createFileRoute("/about")({
   head: () => pageHead(PAGE_META["/about"].title, PAGE_META["/about"].description),
@@ -88,7 +87,9 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="relative border-b border-border bg-surface py-16 md:py-28">
+      <GrowthTimeline />
+
+      <section className="relative border-b border-border bg-background py-16 md:py-28">
         <div className="mx-auto grid max-w-[1600px] gap-4 px-5 md:grid-cols-2 md:px-10">
           <Tilt className="rounded-3xl panel p-6 md:p-10">
             <Eyebrow>Our mission</Eyebrow>
@@ -107,7 +108,7 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="relative border-b border-border bg-background py-16 md:py-28">
+      <section className="relative border-b border-border bg-surface py-16 md:py-28">
         <div className="mx-auto max-w-[1600px] px-5 md:px-10">
           <Eyebrow>How we operate</Eyebrow>
           <Headline
@@ -121,45 +122,6 @@ function AboutPage() {
                   {value.title}
                 </h3>
                 <p className="mt-3 text-base leading-relaxed text-muted-foreground">{value.desc}</p>
-              </Tilt>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="relative border-b border-border bg-surface py-16 md:py-28">
-        <div className="mx-auto max-w-[1600px] px-5 md:px-10">
-          <Eyebrow>Industry products</Eyebrow>
-          <Headline
-            lines={["Systems already", "in daily use."]}
-            className="text-metal mt-6 text-[clamp(1.8rem,5vw,4.4rem)]"
-          />
-          <p
-            data-reveal
-            className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg"
-          >
-            These are the operational products we build for laboratories, jewellery businesses,
-            workshops, inventory teams, restaurants, and marriage halls.
-          </p>
-          <div data-stagger className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {PRODUCTS.map((product) => (
-              <Tilt key={product.slug} className="overflow-hidden rounded-3xl panel">
-                <Link to="/products/$slug" params={{ slug: product.slug }} className="block">
-                  <img
-                    src={product.image}
-                    alt={product.imageAlt}
-                    width={1280}
-                    height={800}
-                    loading="lazy"
-                    className="aspect-[16/10] w-full bg-card object-contain"
-                  />
-                  <div className="p-5 md:p-6">
-                    <p className="eyebrow">{product.eyebrow}</p>
-                    <h3 className="font-display mt-3 text-xl font-bold [font-stretch:115%]">
-                      {product.name}
-                    </h3>
-                  </div>
-                </Link>
               </Tilt>
             ))}
           </div>

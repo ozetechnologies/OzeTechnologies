@@ -2,7 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { cn } from "@/lib/utils";
-import { INDUSTRIES, INTRO_POINTS, PROCESS, TECH, TRUSTED_COMPANIES, WHY } from "./data";
+import {
+  INDUSTRIES,
+  INTRO_POINTS,
+  MILESTONES,
+  PROCESS,
+  TECH,
+  TRUSTED_COMPANIES,
+  WHY,
+} from "./data";
 import { Eyebrow, Headline, MagneticLink } from "./primitives";
 
 export function Intro() {
@@ -405,6 +413,122 @@ export function Why() {
               />
             </div>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function GrowthTimeline({ tone = "surface" }: { tone?: "surface" | "background" }) {
+  const root = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const nodeBg = tone === "background" ? "bg-background" : "bg-surface";
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const el = root.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.style.setProperty("--p", "1");
+      setActive(MILESTONES.length - 1);
+      return;
+    }
+    const st = ScrollTrigger.create({
+      trigger: el,
+      start: "top 72%",
+      end: "bottom 58%",
+      scrub: true,
+      onUpdate: (self) => {
+        el.style.setProperty("--p", String(self.progress));
+        setActive(
+          Math.min(
+            MILESTONES.length - 1,
+            Math.max(0, Math.floor(self.progress * MILESTONES.length)),
+          ),
+        );
+      },
+    });
+    return () => st.kill();
+  }, []);
+
+  return (
+    <section
+      id="growth"
+      className={cn(
+        "relative overflow-hidden border-b border-border py-16 md:py-28",
+        tone === "background" ? "bg-background" : "bg-surface",
+      )}
+    >
+      <div
+        aria-hidden
+        data-parallax="18"
+        className="pointer-events-none absolute -right-[12%] top-24 size-[46vmin] rounded-full bg-primary/15 blur-[130px]"
+      />
+      <div className="relative mx-auto max-w-[1600px] px-5 md:px-10">
+        <Eyebrow>Our growth</Eyebrow>
+        <Headline
+          lines={["From 2018", "to today."]}
+          className="text-metal mt-6 text-[clamp(1.8rem,5vw,4.4rem)]"
+        />
+        <p
+          data-reveal
+          className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg"
+        >
+          A studio timeline from the first engineering desk in 2018 through the products, support,
+          and AI work OZE ships now.
+        </p>
+
+        <div ref={root} className="relative mt-14 md:mt-20">
+          <div
+            aria-hidden
+            className="absolute bottom-3 left-[1.15rem] top-3 w-px bg-border md:left-1/2 md:-translate-x-1/2"
+          >
+            <span className="block h-full w-full origin-top bg-linear-to-b from-primary to-primary-glow [transform:scaleY(var(--p,0))]" />
+          </div>
+
+          <ol className="grid gap-8 md:gap-12">
+            {MILESTONES.map((item, i) => {
+              const on = i <= active;
+              const left = i % 2 === 0;
+              return (
+                <li
+                  key={item.year}
+                  className="relative grid items-center md:grid-cols-[1fr_4.5rem_1fr] md:gap-8"
+                >
+                  <span
+                    className={cn(
+                      "absolute left-0 top-7 z-10 grid size-9 place-items-center rounded-full border transition-all duration-500 md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2",
+                      nodeBg,
+                      on ? "border-primary-glow shadow-glow" : "border-border",
+                    )}
+                  >
+                    <i
+                      className={cn(
+                        "size-2.5 rounded-full transition-all duration-500",
+                        on ? "scale-100 bg-primary-glow" : "scale-0 bg-foreground",
+                      )}
+                    />
+                  </span>
+
+                  <article
+                    className={cn(
+                      "ml-14 rounded-3xl panel p-6 transition-all duration-700 md:ml-0 md:p-8",
+                      left ? "md:col-start-1" : "md:col-start-3",
+                      on ? "translate-y-0 opacity-100" : "translate-y-4 opacity-35",
+                    )}
+                  >
+                    <p className="font-display-x text-4xl text-metal md:text-5xl">{item.year}</p>
+                    <h3 className="font-display mt-4 text-2xl font-bold [font-stretch:115%]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+                      {item.desc}
+                    </p>
+                  </article>
+                </li>
+              );
+            })}
+          </ol>
         </div>
       </div>
     </section>

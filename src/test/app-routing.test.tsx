@@ -17,6 +17,7 @@ const paths = [
   "/our-history",
   "/blogs",
   "/contact",
+  "/admin/chat",
 ];
 
 describe("App routing", () => {

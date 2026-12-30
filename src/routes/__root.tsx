@@ -2,8 +2,10 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
+  ClientOnly,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -14,6 +16,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { Footer } from "@/components/site/footer";
 import { Nav } from "@/components/site/nav";
 import { Cursor, SiteMotion } from "@/components/site/site-motion";
+import { ChatAssistant } from "@/components/site/chat-assistant";
 import appCss from "../styles.css?url";
 import heroSceneUrl from "../components/site/hero-scene.tsx?url";
 import preloadHero3dUrl from "../preload-hero-3d.ts?url";
@@ -137,6 +140,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const showChat = !pathname.startsWith("/admin");
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -146,6 +151,11 @@ function RootComponent() {
         <Outlet />
         <Footer />
         <SiteMotion />
+        {showChat ? (
+          <ClientOnly fallback={null}>
+            <ChatAssistant />
+          </ClientOnly>
+        ) : null}
       </div>
       <Toaster />
     </QueryClientProvider>

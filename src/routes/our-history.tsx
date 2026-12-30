@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { MILESTONES, PAGE_META, pageHead } from "@/components/site/data";
+import { PAGE_META, pageHead } from "@/components/site/data";
 import { PageHero } from "@/components/site/page-hero";
-import { Tilt } from "@/components/site/primitives";
+import { GrowthTimeline } from "@/components/site/sections";
 
 export const Route = createFileRoute("/our-history")({
   head: () => pageHead(PAGE_META["/our-history"].title, PAGE_META["/our-history"].description),
@@ -35,17 +35,7 @@ function HistoryPage() {
         </button>
       </PageHero>
 
-      <section className="relative bg-background py-20 md:py-28">
-        <div className="mx-auto grid max-w-[1600px] gap-4 px-5 md:px-10">
-          {MILESTONES.map((item) => (
-            <Tilt key={item.year} className="rounded-3xl panel p-6 md:p-10">
-              <p className="eyebrow">{item.year}</p>
-              <h2 className="font-display-x mt-4 text-3xl md:text-5xl">{item.title}</h2>
-              <p className="mt-4 max-w-3xl text-muted-foreground">{item.desc}</p>
-            </Tilt>
-          ))}
-        </div>
-      </section>
+      <GrowthTimeline tone="background" />
     </main>
   );
 }

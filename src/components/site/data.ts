@@ -487,11 +487,6 @@ export const ABOUT_STORY = {
 
 export const TEAM = [
   {
-    name: "Haroon Siddique",
-    role: "Founder & CEO",
-    bio: "Leads product strategy and client partnerships, with 15+ years building software for growing teams.",
-  },
-  {
     name: "Abdullah",
     role: "CTO",
     bio: "Leads technical architecture and engineering decisions, with 5+ years building and shipping production software.",
@@ -503,8 +498,8 @@ export const TEAM = [
   },
   {
     name: "M Faisal Lodhi",
-    role: "Full Stack Developer",
-    bio: "Builds web and product features end to end, from interface through APIs and the data behind daily operations.",
+    role: "Project Manager",
+    bio: "Coordinates scope, timelines, and client communication so each project stays on track from kickoff through support.",
   },
 ] as const;
 
@@ -530,9 +525,9 @@ export const MILESTONES = [
     desc: "Clients stayed because the code we shipped earlier was still running clean — reliability became the reputation, not a slogan.",
   },
   {
-    year: "Today & Beyond",
+    year: "2026",
     title: "Continuing the Build",
-    desc: "The same rule we started with still holds: we stay on call long after the invoice is paid.",
+    desc: "From I-8 Markaz, Islamabad, the studio still builds custom software, industry products, AI chatbots, and automation — and stays on call long after the invoice is paid.",
   },
 ] as const;
 
