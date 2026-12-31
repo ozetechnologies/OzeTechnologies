@@ -364,33 +364,37 @@ export function ChatAssistant() {
       </AnimatePresence>
 
       <div className="pointer-events-auto flex items-center gap-3">
-        <motion.a
-          href={COMPANY.whatsappHref}
-          target="_blank"
-          rel="noreferrer"
-          initial={reduceMotion ? false : { opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          {...(reduceMotion ? {} : { whileHover: { scale: 1.05 }, whileTap: { scale: 0.97 } })}
-          className="grid size-14 place-items-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-glow"
-          aria-label="Chat on WhatsApp"
-        >
-          <WhatsAppIcon className="size-7" />
-        </motion.a>
-        <motion.button
-          type="button"
-          initial={reduceMotion ? false : { opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          {...(reduceMotion ? {} : { whileHover: { scale: 1.05 }, whileTap: { scale: 0.97 } })}
-          className="relative grid size-14 place-items-center rounded-full bg-foreground text-background shadow-glow"
-          aria-label={open ? "Open OZE assistant" : "Chat with OZE assistant"}
-          onClick={() => {
-            setOpen(true);
-            setMinimized(false);
-          }}
-        >
-          <MessageCircle className="size-6" />
-          <span className="absolute top-1 right-1 size-2.5 rounded-full bg-primary-glow ring-2 ring-background" />
-        </motion.button>
+        <span className="fab-bounce">
+          <motion.a
+            href={COMPANY.whatsappHref}
+            target="_blank"
+            rel="noreferrer"
+            initial={reduceMotion ? false : { opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            {...(reduceMotion ? {} : { whileHover: { scale: 1.05 }, whileTap: { scale: 0.97 } })}
+            className="grid size-14 place-items-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-glow"
+            aria-label="Chat on WhatsApp"
+          >
+            <WhatsAppIcon className="size-7" />
+          </motion.a>
+        </span>
+        <span className="fab-bounce fab-bounce-late">
+          <motion.button
+            type="button"
+            initial={reduceMotion ? false : { opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            {...(reduceMotion ? {} : { whileHover: { scale: 1.05 }, whileTap: { scale: 0.97 } })}
+            className="relative grid size-14 place-items-center rounded-full bg-foreground text-background shadow-glow"
+            aria-label={open ? "Open OZE assistant" : "Chat with OZE assistant"}
+            onClick={() => {
+              setOpen(true);
+              setMinimized(false);
+            }}
+          >
+            <MessageCircle className="size-6" />
+            <span className="absolute top-1 right-1 size-2.5 rounded-full bg-primary-glow ring-2 ring-background" />
+          </motion.button>
+        </span>
       </div>
     </div>
   );

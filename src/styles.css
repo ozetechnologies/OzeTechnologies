@@ -433,6 +433,39 @@ body:has([data-scene-ready="true"]) .hero-sculpture-fallback {
   animation: chat-bounce 1s ease-in-out infinite;
 }
 
+@keyframes fab-bounce {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  18% {
+    transform: translate3d(0, -0.7rem, 0);
+  }
+  36% {
+    transform: translate3d(0, 0, 0);
+  }
+  48% {
+    transform: translate3d(0, -0.28rem, 0);
+  }
+  60% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.fab-bounce {
+  display: inline-flex;
+  animation: fab-bounce 1.8s ease-in-out infinite;
+}
+
+.fab-bounce-late {
+  animation-delay: 0.22s;
+}
+
+.fab-bounce:hover,
+.fab-bounce:focus-within {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
