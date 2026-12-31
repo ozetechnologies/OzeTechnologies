@@ -75,6 +75,8 @@
   --color-surface: var(--surface);
   --color-silver: var(--silver);
   --color-primary-glow: var(--primary-glow);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
   --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
@@ -97,6 +99,8 @@
   --primary: oklch(0.62 0.23 277);
   --primary-glow: oklch(0.74 0.16 252);
   --primary-foreground: oklch(0.985 0.002 260);
+  --whatsapp: oklch(0.72 0.17 150);
+  --whatsapp-foreground: oklch(0.99 0.01 150);
   --secondary: oklch(0.26 0.013 270);
   --secondary-foreground: var(--foreground);
   --muted: oklch(0.24 0.012 270);
